@@ -1,0 +1,28 @@
+<?php
+function creation_page($title, $bodyContent) {
+    
+    $debut_html = <<< EOT
+    <!doctype html>
+    <html>
+        <head>
+            <title>$title</title>
+        </head>
+        <body>
+    EOT;
+
+    $formulaire_navigation = <<<EOT
+        <form method="GET">
+            <button type="submit" formaction="Accueil.php">Accueil</button>
+        </form>
+    EOT;
+
+    $fin_html = <<<EOT
+        </body>
+    </html>
+    EOT;
+
+    echo $debut_html.$formulaire_navigation.$bodyContent.$fin_html;
+
+}
+
+?>
