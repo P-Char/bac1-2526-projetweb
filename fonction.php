@@ -1,7 +1,7 @@
 <?php
 function creation_page($title, $bodyContent) {
     
-    $debut_html = <<< EOT
+    $debut_html = <<<EOT
     <!doctype html>
     <html>
         <head>
@@ -11,10 +11,15 @@ function creation_page($title, $bodyContent) {
     EOT;
 
     $formulaire_navigation = <<<EOT
-        <form method="GET">
-            <button type="submit" formaction="Accueil.php">Accueil</button>
-        </form>
-    EOT;
+<form method="GET">
+    <button type="submit" formaction="Accueil.php">Masked</button>
+    <button type="submit" formaction="Boutique.php">Boutique</button>
+    <button type="submit" formaction="DevBlog.php">Devblog</button>
+    <button type="submit" formaction="Lore.php">Lore</button>
+    <button type="submit" formaction="SpeedRun.php">SpeedRun</button>
+    <button type="submit" formaction="Inscription.php">Inscription</button>
+</form>
+EOT;
 
     $fin_html = <<<EOT
         </body>
