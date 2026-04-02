@@ -29,7 +29,7 @@ creation_page("Boutique", $body);
                     <img src="images/Matt.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque de l'air</h4>
+                    <h4 class="prodName">Tshirt Air</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -45,7 +45,7 @@ creation_page("Boutique", $body);
                     <img src="images/Adel.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque du sable</h4>
+                    <h4 class="prodName">T-shirt Fire</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -61,7 +61,7 @@ creation_page("Boutique", $body);
                     <img src="images/Jason.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque de l'eau</h4>
+                    <h4 class="prodName">T-shirt Eau</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -77,7 +77,7 @@ creation_page("Boutique", $body);
                     <img src="images/Char.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque de la foret</h4>
+                    <h4 class="prodName">T-shirt Foret</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -93,7 +93,7 @@ creation_page("Boutique", $body);
                     <img src="images/Matt.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque de l'air</h4>
+                    <h4 class="prodName">T-shirt Air</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -109,7 +109,7 @@ creation_page("Boutique", $body);
                     <img src="images/Adel.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque du sable</h4>
+                    <h4 class="prodName">...</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -125,7 +125,7 @@ creation_page("Boutique", $body);
                     <img src="images/Jason.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque de l'eau</h4>
+                    <h4 class="prodName">...</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -141,7 +141,7 @@ creation_page("Boutique", $body);
                     <img src="images/Char.jpeg" alt="" width="100%">
                 </div>
                 <div class="textes">
-                    <h4 class="prodName">Masque de la foret</h4>
+                    <h4 class="prodName">...</h4>
                     <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quam, vero.</p>
                     <h4 class="prix">45e</h4> 
                 </div>
@@ -153,7 +153,7 @@ creation_page("Boutique", $body);
 
             <div class="produit">
                 <div class="image">
-                    <img src="images/Matt.jpeg" alt="" width="100%">
+                    <img src="images/Mug.png" alt="" width="100%">
                 </div>
                 <div class="textes">
                     <h4 class="prodName">Mug</h4>
@@ -168,7 +168,7 @@ creation_page("Boutique", $body);
 
             <div class="produit">
                 <div class="image">
-                    <img src="images/Adel.jpeg" alt="" width="100%">
+                    <img src="images/Pull.png" alt="" width="100%">
                 </div>
                 <div class="textes">
                     <h4 class="prodName">Pull</h4>
@@ -183,7 +183,7 @@ creation_page("Boutique", $body);
 
             <div class="produit">
                 <div class="image">
-                    <img src="images/Jason.jpeg" alt="" width="100%">
+                    <img src="images/Tshirt.png" alt="" width="100%">
                 </div>
                 <div class="textes">
                     <h4 class="prodName">T-Shit</h4>
