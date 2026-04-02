@@ -1,8 +1,9 @@
 
+
 *{
     margin: 0px;
     padding: 0px;
-    font-family: "Quicksand" sans-serif;
+    font-family: "Quicksand", sans-serif;
     transition: all .2s linear;
 }
 
@@ -34,26 +35,25 @@ nav h1{
 
 .sgrille{
     margin-top: 90px;
-    margin-left: 120px;
-    justify-content: left;
+    display: flex;
+;
+    justify-content: center;
 }
 
 .grille{
-    background-color: red;
     width: 85%;
     display: grid;
-    grid-template-columns: repeat(auto-fill, 180px);
+    grid-template-columns: repeat(auto-fill, 150px);
     column-gap: 40px;
-    row-gap: 80px;
+    row-gap: 70px;
+    max-width: 1000px;
 }
 
 .produit{
-    width: 180px;
-    border-radius: 10px;
+    width: 150px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: gray 2px 0px 8px;
-    display: flex;
-    align-items: center;
+    box-shadow: gray 2px 0px 8px; 
 }   
 
 .image{
@@ -65,8 +65,7 @@ nav h1{
 }
 
 .textes{
-    padding: 5px 10px 0px 10x;
-    flex-direction: column;
+    padding: 5px 10px 0px 10px;
 }
 
 .description{
@@ -87,7 +86,7 @@ button{
     font-size: 14px;
     border: none;
     border-radius: 5px;
-    width: fit-content;
+
 }
 
 button:hover{
@@ -97,7 +96,7 @@ button:hover{
 
 .boutons{
     display: flex;
-    margin-top: 8px;
+    margin-top: 15px;
     padding-left: 10px;
 }
 
