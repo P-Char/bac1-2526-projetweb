@@ -3,7 +3,7 @@ require_once "fonction.php";
 
 $body = <<<EOT
 <h1>Lore</h1>
-<p>Bienvenue sur la page du Lore !</p>
+<p> Bonjour </p>
 EOT;
 
 creation_page("Lore", $body);
