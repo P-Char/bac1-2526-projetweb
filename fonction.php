@@ -1,4 +1,5 @@
 <?php
+require_once('connectdb.php');
 function creation_page($title, $bodyContent) {
     
     $debut_html = <<<EOT
@@ -44,6 +45,70 @@ function debug(){
         echo '<br>SESSION';
         var_dump($_SESSION);
     }
-
  }
+
+ // ajouter des articles ici
+function ajouter_article($list, $dbh)
+{
+    $type = $list[0];
+    $nom = $list[1];
+    $description = $list[2];
+    $prix = $list[3];
+    $image = $list[4];
+    $quantite = $list[5];
+
+    $sQuery = "INSERT INTO produits (type, nom, description, prix, image, quantite) VALUES (:type, :nom, :description, :prix, :image, :quantite)";
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':type',$type,PDO::PARAM_STR);
+    $stmt->bindParam(':nom',$nom,PDO::PARAM_STR);
+    $stmt->bindParam(':description',$description,PDO::PARAM_STR);
+    $stmt->bindParam(':prix',$prix,PDO::PARAM_INT);
+    $stmt->bindParam(':image',$image,PDO::PARAM_STR);
+    $stmt->bindParam(':quantite',$quantite,PDO::PARAM_INT);
+    $stmt->execute();
+}
+
+function boutique($dbh)
+{
+    $sQuery = 'SELECT id, type, nom, description, prix, image, quantite FROM produits';
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+}
+
+function prod_by_ID($dbh,$id)
+{
+    $sQuery = 'SELECT id, type, nom, description, prix, image, quantite FROM produits WHERE id=:id';
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id);
+    $stmt->execute();
+
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+
+}
+
+function perd_stock($dbh,$id)
+{
+    $sQuery = "UPDATE produits SET quantite = quantite - 1 WHERE id = :id AND quantite > 0";
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id);
+    $stmt->execute();
+
+    return $stmt->rowCount();
+}
+
+function rajouter_stock($dbh,$id)
+{
+    $sQuery = "UPDATE produits SET quantite = quantite + 1 WHERE id = :id AND quantite >= 0";
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id);
+    $stmt->execute();
+
+    return $stmt->rowCount();
+}
+
+
 ?>
+

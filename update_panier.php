@@ -2,87 +2,81 @@
 <?php
 
 session_start();
+require_once('fonction.php');
 
-$id = $_GET['id'] ;
-
-$taille = $_GET['taille'];
-
-$prix_list = [
-    1 => 45,
-    2 => 45,
-    3 => 45,
-    4 => 45,
-    5 => 125,
-    6 => 45,
-    7 => 85,
-    8 => 125,
-    9 => 125,
-    10 => 15,
-    11 => 45
-];
-
-$noms = [
-    1 => "Tshirt Air",
-    2 => "T-shirt Fire",
-    3 => "T-shirt Eau",
-    4 => "T-shirt foret",
-    5 => "Combo t-shirts",
-    6 => "T-shirt",
-    7 => "Pull",
-    8 => "Manette Playstation 5",
-    9 => "Manette Xbox",
-    10 => "Stickers",
-    11 => "Mug"
-];
-
-$prix = $prix_list[$id] ?? 0;
-$nom = $noms[$id] ?? "comming soon";
+$id= $_POST['id'];
 
 // AJOUTER ARTICLE DANS PANIER
-if(isset($noms[$id], $prix_list[$id]))
+if($_POST['id'])
 {
-    if ($id < 7)
-    {
-        $_SESSION['panier'][] = [
-        "id" => $id,
-        "nom" => $nom,
-        "taille" => $taille,
-        "prix" => $prix
-        ];
-        
-    }
-    else
-    {
-        $_SESSION['panier'][] = [
-        "id" => $id,
-        "nom" => $nom,
-        "prix" => $prix
-        ];
-    }
-}
+    
+    $taille = $_POST['taille'] ?? "";
+    $produit = prod_by_ID($dbh, $id);
 
+    $trouve = false;
+    // si l'article se trouve deja dans le panier on va faire +1
+    foreach ($_SESSION['panier'] as $index => $item)
+    {
+        if ($item['id'] == $id && $item['taille'] == $taille) 
+        {
+            $_SESSION['panier'][$index]['quantite'] += 1;
+            $trouve = true;
+            break;
+        }
+    }
+
+    if(!$trouve)
+    {
+        $_SESSION['panier'][] = [
+            "id" => $id,
+            "type" => $produit['type'],
+            "image" => $produit['image'],
+            "nom" => $produit['nom'],
+            "taille" => $taille,
+            "prix" => $produit['prix'],
+            "quantite" => 1
+            ];
+    }
+    perd_stock($dbh,$id);
+
+    header("Location: Boutique.php");
+    exit;
+}
 
 // VIDER
 if(isset($_POST['vider']))
 {
+    foreach($_SESSION['panier'] as $item)
+    {
+        for($i = 0; $i < $item['quantite']; $i++)
+        {
+            rajouter_stock($dbh,$item['id']);
+        }
+    }
+
     unset($_SESSION['panier']);
+    header("Location: panier.php");
+    exit;
+}
+
+// update le panier
+if(isset($_POST['update']))
+{
+    $_SESSION['panier'] = array_values($_SESSION['panier']);
 }
 
 // SUPPRIMER ARTICLE
 if(isset($_POST['supprimer']))
 {
-    foreach($_POST['supprimer'] as $id)
+    foreach($_POST['supprimer'] as $index)
     {
-        foreach($_SESSION['panier'] as $index => $item)
-        {
-            if ($item['id'] == $id)
-            {
-                unset($_SESSION['panier'][$index]);
-            }
-        }
+        $item = $_SESSION['panier'][$index];
+        rajouter_stock($dbh, $item['id']);
+        unset($_SESSION['panier'][$index]);
     }
     $_SESSION['panier'] = array_values($_SESSION['panier']);
 }
+
 
 // QUANTITE MEME ARTICLE
 if(isset($_POST['quantite']))
@@ -92,8 +86,10 @@ if(isset($_POST['quantite']))
         if (isset($_SESSION['panier'][$index])) 
         {
             $_SESSION['panier'][$index]['quantite'] = (int)$qte;
+            perd_stock($dbh,$id);
         }
     }
+    $_SESSION['panier'] = array_values($_SESSION['panier']);
 }
 
 header("Location: panier.php");

@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once("fonction.php");
+
 
 if (empty($_SESSION['panier']))
 {
@@ -10,47 +12,38 @@ if (empty($_SESSION['panier']))
     exit;
 }
 
-$images = [
-    1 => "images/Matt.jpeg",
-    2 => "images/Adel.jpeg",
-    3 => "images/Jason.jpeg",
-    4 => "images/Char.jpeg",
-    5 => "images/ComboTshirt.png",
-    6 => "ComboTshirt.png",
-    7 => "images/pull.png",
-    8 => "images/manettePlay.png",
-    9 => "images/manetteXbox.png",
-    10 => "images/Sticker.png",
-    11 => "images/Mug.png"
-];
+$body = <<<EOT
+<link rel="stylesheet" href="css/boutique.css">
 
-$debut = <<<hola
-<!doctype html>
-    <head>    
-        <meta chartset="utf-8">
-        <title>Panier</title>
-        <link rel="stylesheet" href="css/boutique.css">
-    </head>
-    <body>
-hola;
+<a href="Boutique.php">
+    <button type="submit">Continuer à acheter</button>
+</a>
+        
+<form action="update_panier.php" method="POST">
+    <button type="submit" name="vider">Vider le panier</button>
+        
+EOT;
 
-$body = <<<hola
-        <a href="Boutique.php">
-            <button type="submit">Continuer à acheter</button>
-        </a>
-        
-        <form action="update_panier.php" method="POST">
-            <button type="submit" name="vider">Vider le panier</button>
-        
-hola;
 $total = 0;
 
 foreach ($_SESSION['panier'] as $index => $item)
 {
-    $image = $images[$item['id']] ?? "images/defaut.png";
-    
+    $image = $item['image'] ?? "images/defaut.png";
     $qte = $item['quantite'] ?? 1;
+
     $total += $item['prix'] * $qte;
+
+    $sel1 = ($qte == 1) ? "selected" : "";
+    $sel2 = ($qte == 2) ? "selected" : "";
+    $sel3 = ($qte == 3) ? "selected" : "";
+    $sel4 = ($qte == 4) ? "selected" : "";
+    $sel5 = ($qte == 5) ? "selected" : "";
+
+
+    $taille = "";
+    if ($item['type'] == 'vetement'){
+        $taille = "Taille: {$item['taille']}<br>";
+    }
 
     $body .= <<<hola
     <div class="grille">
@@ -61,42 +54,34 @@ foreach ($_SESSION['panier'] as $index => $item)
             </div>
 
             <div class="textes">
-                
                 <strong>{$item['nom']}</strong><br>
-                Taille: {$item['taille']}<br>
+                
+                $taille    
+                
                 Prix: {$item['prix']} €<br><br>
-                
-                
+                    Quantité actuelle: {$item['quantite']}<br>
                     <select name="quantite[$index]">
-                        <option value="1" <?= ($qte == 1 ? 'selected' : '') ?>>1
-                        <option value="2" <?= ($qte == 2 ? 'selected' : '') ?>>2
-                        <option value="3" <?= ($qte == 3 ? 'selected' : '') ?>>3
-                        <option value="4" <?= ($qte == 4 ? 'selected' : '') ?>>4
+                        <option value="1" $sel1>1</option>
+                        <option value="2" $sel2>2</option>
+                        <option value="3" $sel3>3</option>
+                        <option value="4" $sel4>4</option>
+                        <option value="5" $sel5>5</option>
                     </select>
-                    <button type="button" name="update">Mettre a jour</button>
+                    <button type="submit" name="update">Mettre a jour</button>
 
                 <input type="checkbox" name="supprimer[]" value=$index>Supprimer
-
-
-            </div>
+                
+                </div>
         </div>
     </div>
-    
     hola;
-
 }
 
-
-$end = <<<hola
-            <button type="submit" name=>Supprimer les articles coché</button>
-    </body>
-</html>
+$body .= <<<hola
+            <div class="prixTotal">
+                <h3>Total: {$total}€</h3>
+            </div>
+        </form>
 hola;
 
-echo $debut.$body.$end;
-
-echo '<div class="prixTotal">';
-    echo '<h3>Total: '.$total.' €</h3>';
-echo '</div>';
-
-?>
+creation_page("Panier", $body);
