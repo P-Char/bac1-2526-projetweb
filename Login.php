@@ -1,0 +1,98 @@
+<?php
+require_once "fonction.php";
+require_once "connectdb.php";
+session_start();
+debug();
+
+$body = <<<EOT
+<h1>Connection</h1>
+EOT;
+
+// Si la session n'existe pas, on doit se connecter
+if (!isset($_SESSION['username'])){
+    $sError = '';
+    // On vérifie que le formulaire est correctement rempli
+    if(!empty($_POST['login']) AND !empty($_POST['Password']))
+        {
+            $sQuery = 'SELECT * FROM user WHERE login=:login AND Password=:Password';
+            $stmt = $dbh->prepare($sQuery);
+            $stmt->bindParam(':login', $_POST['login'],PDO::PARAM_STR,20);
+            $stmt->bindParam(':Password', $_POST['Password'],PDO::PARAM_STR,20);
+
+            // S'il y a des problèmes
+            if(!$stmt->execute())
+            {
+                // DEBUG
+                $sError .= "Probleme de requête";
+                // FIN DEBUG
+            }
+            // Si aucun problème de requête
+            else
+            {
+                // si $stmt->rowCount() = 0, le client n'existe pas
+                // si c'est >1, il y a un problème d'intégrité dans la table.
+                if($stmt->rowCount() == 1)
+                {
+                    // authentification réussie
+                    $sAuthStatus = 'SUCCESS';
+                    $sError = 'Authentification Réussie';
+                    $_SESSION['username'] = $_POST['login'];
+                    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                    $_SESSION["acces"] = $row['Role'];
+                    header('Location: Accueil.php');
+                }
+                else
+                {
+                    // échec de l'authentification
+                    $sAuthStatus = 'FAIL';
+                    $sError = 'Mauvais login ou mot de passe';
+                }
+
+                if($fichier = fopen('auth.log', 'ab'))
+                {
+                    // On récupère la date
+                    $aDate = getdate();
+
+                    $log = "{$aDate['mday']}/{$aDate['mon']}/{$aDate['year']} {$aDate['hours']}:{$aDate['minutes']}:{$aDate['seconds']} => ";
+                    $count = fwrite($fichier,$log.$_GET['login']."=> {$sAuthStatus}\n");
+                    var_dump($count);
+                    fclose($fichier);
+                }
+                else
+                {
+                    echo 'Problème de fichier';
+                }
+            }
+        }
+        $formulaire = <<<EOT
+        <form action="" method="post">
+            Login <input type="text" name="login" /> <br>
+            Password <input type="password" name="Password" /> <br>
+            Se souvenir de moi <input type="checkbox" name="souvenir" /> <br>
+            <input type="submit" name="validation" value="Identifiez-vous" /> <br>
+            <button type="submit" formaction="Inscription.php"> S'inscrire </button>
+        </form>
+        EOT;   
+}
+else // Si la session existe, on est donc authentifié
+{
+    // Si il y a une demande de logout, on détruit la session
+    if(isset($_GET['logout']))
+    {
+        session_destroy();
+        header('Location: Login.php');
+    }
+    else // Sinon l'utilisateur est revenu manuellement sur la page, on le redirige vers la page d'acceuil
+    {
+        header('Location: Accueil.php');
+    }
+    $dbh = NULL;
+}
+
+
+
+$body.= $formulaire.$sError;
+
+
+creation_page("Connection", $body);
+?>
