@@ -2,6 +2,8 @@
 require_once "fonction.php";
 
 
+
+
 $body = <<<EOT
 
 <link rel="stylesheet" href="css/DevBlog.css">

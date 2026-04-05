@@ -6,6 +6,7 @@ function creation_page($title, $bodyContent) {
     <html>
         <head>
             <title>$title</title>
+            <link rel="stylesheet" href="css/accueil.css">
         </head>
         <body>
     EOT;
