@@ -6,6 +6,7 @@ function creation_page($title, $bodyContent) {
     <html>
         <head>
             <title>$title</title>
+            <link rel="stylesheet" href="css/accueil.css">
         </head>
         <body>
     EOT;
@@ -17,7 +18,10 @@ function creation_page($title, $bodyContent) {
     <button type="submit" formaction="DevBlog.php">Devblog</button>
     <button type="submit" formaction="Lore.php">Lore</button>
     <button type="submit" formaction="SpeedRun.php">SpeedRun</button>
-    <button type="submit" formaction="Inscription.php">Inscription</button>
+    <!--- Aller vers la page login -->
+    <button type="submit" formaction="Login.php">Connection</button>
+    <!--- Déconnection explicite --->
+    <input type="submit" formaction="Login.php" name="logout" value="Se déconnecter" /> <br>
 </form>
 EOT;
 
@@ -29,5 +33,18 @@ EOT;
     echo $debut_html.$formulaire_navigation.$bodyContent.$fin_html;
 
 }
+function debug(){
+    echo 'GET';
+    var_dump($_GET);
 
+    echo '<br>POST';
+    var_dump($_POST);
+
+    if(isset($_SESSION['username']))
+    {
+        echo '<br>SESSION';
+        var_dump($_SESSION);
+    }
+
+ }
 ?>

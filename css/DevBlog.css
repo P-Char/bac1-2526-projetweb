@@ -1,0 +1,82 @@
+/* =========================================================
+   STYLE GLOBAL DE LA PAGE
+   ========================================================= */
+
+body {
+    font-family: Arial, sans-serif; /* Police simple et lisible */
+    background-color: #0f172a; /* Fond sombre moderne */
+    color: white; /* Texte en blanc */
+    margin: 0;
+    padding: 0;
+    text-align: center; /* Centre les titres */
+}
+
+/* =========================================================
+   TITRES
+   ========================================================= */
+
+h1 {
+    margin-top: 30px;
+    font-size: 3em; /* Gros titre principal */
+}
+
+h2 {
+    color: #94a3b8; /* Couleur secondaire */
+    margin-bottom: 40px;
+}
+
+/* =========================================================
+   CONTENEUR DE LA TEAM (GRID RESPONSIVE)
+   ========================================================= */
+
+.team-container {
+    display: grid;
+
+    /* Crée des colonnes adaptatives */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 30px; /* Espace entre les cartes */
+    padding: 0 50px 50px;
+}
+
+/* =========================================================
+   CARTE MEMBRE
+   ========================================================= */
+
+.team-card {
+    background: #1e293b; /* Couleur carte */
+    border-radius: 15px; /* Coins arrondis */
+    padding: 20px;
+
+    /* Animation fluide */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effet au survol */
+.team-card:hover {
+    transform: translateY(-10px); /* La carte monte */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   IMAGE MEMBRE
+   ========================================================= */
+
+.team-card img {
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%; /* Image ronde */
+    object-fit: cover; /* Evite la déformation */
+
+    margin-bottom: 15px;
+}
+
+/* =========================================================
+   TEXTE MEMBRE
+   ========================================================= */
+
+.team-card p {
+    font-size: 1.1em;
+    color: #cbd5f5;
+}
