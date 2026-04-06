@@ -1,25 +1,36 @@
 <?php
+// SpeedRun.php
+require_once "fonction.php";
 require_once "fonctionsSpeed.php"; 
 
 $pageEnCours = $_SERVER['PHP_SELF'];
 $messagesUpload = "";
 
-// 1. Traitement de l'envoi
+// 1. Traitement de l'envoi du formulaire
 if(isset($_POST['actionPOST']) && $_POST['actionPOST'] === 'envoyerSpeedrun') {
     if(!empty($_POST['titre']) && isset($_FILES['video'])) {
         $resultat = uploadSpeedrun($_FILES['video'], $_POST['titre']);
-        $messagesUpload = "<div style='margin-bottom:20px;'>" . $resultat['message'] . "</div>";
+        $messagesUpload = $resultat['message'];
     }
 }
 
-// 2. Préparation du contenu
-$body = "<link rel='stylesheet' href='css/SpeedRun.css'>"; // 👈 AJOUT ICI
-$body .= "<h1>Espace SpeedRun</h1>";
-$body .= $messagesUpload;
-$body .= formSpeedrun($pageEnCours);
-$body .= "<hr>";
-$body .= afficherVideos();
+// 2. Construction du Corps de la page
+$body = "<h1>Espace SpeedRun</h1>";
+$body .= "<p>Bienvenue ! Ici, vous pouvez uploader vos speedrun et admirer ceux des autres.</p>";
 
-// 3. Affichage
+// Zone d'affichage des messages (succès/erreur)
+$body .= $messagesUpload;
+
+// Affichage du formulaire d'ajout
+$body .= formSpeedrun($pageEnCours);
+
+// SECTION 1 : TOUTES LES VIDEOS (Automatique)
+$body .= genererListeVideos('liste_videos.txt', "Dernier speedrun");
+
+// SECTION 2 : MEILLEURS TEMPS (Ta sélection manuelle)
+// Note : Pour ajouter une vidéo ici, copie une ligne de liste_videos.txt vers meilleurs_temps.txt
+$body .= genererListeVideos('meilleurs_temps.txt', " Meilleurs Temps (Sélection Officielle)", "#d4af37");
+
+// 3. Appel de la mise en page finale
 creation_page("SpeedRun", $body);
 ?>
