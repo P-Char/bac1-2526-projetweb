@@ -46,7 +46,7 @@ CREATE TABLE `produits` (
   `prix` int(11) NOT NULL,
   `image` varchar(100) NOT NULL,
   `quantite` int(11) NOT NULL
-)
+);
 
 --
 -- Structure de la table `acheteurs`
@@ -57,7 +57,7 @@ CREATE TABLE `acheteurs` (
   `prenom` varchar(30) NOT NULL,
   `mail` varchar(100) NOT NULL,
   `adresse` varchar(225) NOT NULL
-)
+);
 
 --
 -- Déchargement des données de la table `user`
