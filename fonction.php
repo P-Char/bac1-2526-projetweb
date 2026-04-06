@@ -48,7 +48,7 @@ function debug(){
     }
  }
 
- // ajouter des articles ici
+ // ajouter des articles dans la DB
 function ajouter_article($list, $dbh)
 {
     $type = $list[0];
@@ -69,6 +69,7 @@ function ajouter_article($list, $dbh)
     $stmt->execute();
 }
 
+// appelle tout les articles
 function boutique($dbh)
 {
     $sQuery = 'SELECT id, type, nom, description, prix, image, quantite FROM produits';
@@ -79,6 +80,7 @@ function boutique($dbh)
 
 }
 
+// appelle toute les infos de l'article selon son id
 function prod_by_ID($dbh,$id)
 {
     $sQuery = 'SELECT id, type, nom, description, prix, image, quantite FROM produits WHERE id=:id';
@@ -90,6 +92,7 @@ function prod_by_ID($dbh,$id)
 
 }
 
+// retire l'article de la DB
 function perd_stock($dbh,$id)
 {
     $sQuery = "UPDATE produits SET quantite = quantite - 1 WHERE id = :id AND quantite > 0";
@@ -100,7 +103,7 @@ function perd_stock($dbh,$id)
     return $stmt->rowCount();
 }
 
-
+// renvoie l'article dans la DB
 function rajouter_stock($dbh,$id)
 {
     $sQuery = "UPDATE produits SET quantite = quantite + 1 WHERE id = :id AND quantite >= 0";
@@ -111,6 +114,7 @@ function rajouter_stock($dbh,$id)
     return $stmt->rowCount();
 }
 
+// ajoute les infos de l'acheteur dans une table
 function acheteur($dbh,$nom,$prenom,$mail,$adresse)
 {
     $sQuery = "INSERT INTO acheteurs (nom, prenom, mail, adresse) VALUES (:nom, :prenom, :mail, :adresse)";
@@ -122,6 +126,7 @@ function acheteur($dbh,$nom,$prenom,$mail,$adresse)
     $stmt->execute();
 }   
 
+// vider le panier sans changer la quantité de la DB
 function panier_vendu()
 {
     if(isset($_SESSION['panier']))
