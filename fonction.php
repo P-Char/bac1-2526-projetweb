@@ -100,6 +100,7 @@ function perd_stock($dbh,$id)
     return $stmt->rowCount();
 }
 
+
 function rajouter_stock($dbh,$id)
 {
     $sQuery = "UPDATE produits SET quantite = quantite + 1 WHERE id = :id AND quantite >= 0";
@@ -110,6 +111,24 @@ function rajouter_stock($dbh,$id)
     return $stmt->rowCount();
 }
 
+function acheteur($dbh,$nom,$prenom,$mail,$adresse)
+{
+    $sQuery = "INSERT INTO acheteurs (nom, prenom, mail, adresse) VALUES (:nom, :prenom, :mail, :adresse)";
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':nom',$nom,PDO::PARAM_STR);
+    $stmt->bindParam(':prenom',$prenom,PDO::PARAM_STR);
+    $stmt->bindParam(':mail',$mail,PDO::PARAM_STR);
+    $stmt->bindParam(':adresse',$adresse,PDO::PARAM_STR);
+    $stmt->execute();
+}   
+
+function panier_vendu()
+{
+    if(isset($_SESSION['panier']))
+    {
+        unset($_SESSION['panier']);
+    }    
+}
 
 ?>
 

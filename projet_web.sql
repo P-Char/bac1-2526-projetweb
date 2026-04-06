@@ -35,6 +35,31 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Structure de la table `produits`
+--
+
+CREATE TABLE `produits` (
+  `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `type` varchar(25) NOT NULL,
+  `nom` varchar(100) NOT NULL,
+  `description` text NOT NULL,
+  `prix` int(11) NOT NULL,
+  `image` varchar(100) NOT NULL,
+  `quantite` int(11) NOT NULL
+)
+
+--
+-- Structure de la table `acheteurs`
+--
+
+CREATE TABLE `acheteurs` (
+  `nom` varchar(30) NOT NULL,
+  `prenom` varchar(30) NOT NULL,
+  `mail` varchar(100) NOT NULL,
+  `adresse` varchar(225) NOT NULL
+)
+
+--
 -- Déchargement des données de la table `user`
 --
 

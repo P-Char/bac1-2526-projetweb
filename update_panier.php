@@ -92,5 +92,14 @@ if(isset($_POST['quantite']))
     $_SESSION['panier'] = array_values($_SESSION['panier']);
 }
 
+if(isset($_POST['payer']))
+{
+    header("Location: paiement.php");
+    exit;
+}
+
+
+
+
 header("Location: panier.php");
 exit;

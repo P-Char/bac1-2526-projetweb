@@ -9,10 +9,16 @@ session_start();
 
 <?php
 $list = [
-        ["vetement", "t-shirt", "description", 45, "images/Jason.jpeg", 10],
-        ["vetement", "t-shirt", "description", 45, "images/Matt.jpeg", 10],
-        ["vetement", "t-shirt", "description", 45, "images/Adel.jpeg", 10],
-        ["objet", "Mug", "description", 25, "images/Mug.png", 25 ]
+        ["vetement", "t-shirt", "description", 45, "images/TshirtEau.png", 10],
+        ["vetement", "t-shirt", "description", 45, "images/TshirtAir.png", 10],
+        ["vetement", "t-shirt", "description", 45, "images/TshirtFire.png", 10],
+        ["vetement", "t-shirt", "description", 45, "images/TshirtForet.png", 10],
+        ["vetement", "Combo t-shirts", "description", 125, "images/ComboTshirt.png", 10],
+        ["vetement", "Pull", "description", 65, "images/Pull.png", 10],
+        ["objet", "Manette Xbox", "description", 69, "images/manetteXbox.png", 10],
+        ["objet", "MAnette PlayStation 5", "description", 69, "images/manettePlay.png", 10],
+        ["objet", "Mug", "description", 25, "images/Mug.png", 25 ],
+        ["objet", "Sticker", "Description", 2, "images/Sticker.png", 205]
         ];
 
 
