@@ -15,7 +15,7 @@ function creation_page($title, $bodyContent) {
     $formulaire_navigation = <<<EOT
 <form method="GET">
     <button type="submit" formaction="Accueil.php">Masked</button>
-    <button type="submit" formaction="Boutique.php">Boutique</button>
+    <button type="submit" formaction="Boutique.php" name="boutique">Boutique</button>
     <button type="submit" formaction="DevBlog.php">Devblog</button>
     <button type="submit" formaction="Lore.php">Lore</button>
     <button type="submit" formaction="SpeedRun.php">SpeedRun</button>

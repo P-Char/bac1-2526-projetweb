@@ -9,6 +9,12 @@ if(!isset($_SESSION['panier']))
     $_SESSION['panier'] = [];
 }
 
+if(empty($_SESSION['ajouter_item']))
+{
+    header('Location: ajouter_item_boutique.php');
+    exit;
+}
+
 
 $body = <<<hola
         <link rel="stylesheet" href="css/boutique.css">
@@ -24,11 +30,17 @@ $body = <<<hola
             </nav>
         </header> 
         <section class="sgrille">
-            <div class="grille">
-                
+            <div class="grille">  
 hola;
 
 $produits = boutique($dbh);
+
+if ($produits == null)
+{
+    $_SESSION['ajouter_item'] = false;
+    header("Location: ajouter_item_boutique.php");
+    exit;
+}
 
 foreach ($produits as $p)
 {   
