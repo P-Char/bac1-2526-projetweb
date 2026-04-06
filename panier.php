@@ -81,6 +81,9 @@ $body .= <<<hola
             <div class="prixTotal">
                 <h3>Total: {$total}€</h3>
             </div>
+            <div class="payer">
+                <button type="submit" name="payer">Payer</button>
+            </div>
         </form>
 hola;
 
