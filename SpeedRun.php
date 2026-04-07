@@ -15,7 +15,10 @@ if(isset($_POST['actionPOST']) && $_POST['actionPOST'] === 'envoyerSpeedrun') {
 }
 
 // 2. Construction du Corps de la page
-$body = "<h1>Espace SpeedRun</h1>";
+$body = <<<EOT
+    <h1>Espace SpeedRun</h1>"
+    <link rel="stylesheet" href="css/SpeedRun.css">
+EOT;
 $body .= "<p>Bienvenue ! Ici, vous pouvez uploader vos speedrun et admirer ceux des autres.</p>";
 
 // Zone d'affichage des messages (succès/erreur)
@@ -32,5 +35,5 @@ $body .= genererListeVideos('liste_videos.txt', "Dernier speedrun");
 $body .= genererListeVideos('meilleurs_temps.txt', " Meilleurs Temps (Sélection Officielle)", "#d4af37");
 
 // 3. Appel de la mise en page finale
-creation_page("SpeedRun", $body);
+creation_page("SpeedRun", $body, '<link rel="stylesheet" href="css/SpeedRun.css">');
 ?>

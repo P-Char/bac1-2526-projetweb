@@ -97,36 +97,3 @@ EOT;
     $html .= "</div>";
     return $html;
 }
-
-/**
- * Mise en page globale avec ton CSS et Menu
- */
-function creation_page($titre, $body) {
-    echo <<<EOT
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>{$titre}</title>
-    <link href="css/SpeedRun.css" rel="stylesheet" type="text/css">
-</head>
-<body>
-    <nav>
-        <ul id="nav">
-            <li><a href="Accueil.php">Accueil</a></li>
-            <li><a href="SpeedRun.php" class="active">SpeedRun</a></li>
-            <li><a href="Boutique.php">Boutique</a></li>
-        </ul>
-    </nav>
-    <hr>
-    <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 20px;">
-        {$body}
-    </div>
-    <footer style="text-align:center; margin-top:50px; padding:20px; color:#888; font-size:0.8em;">
-        &copy; 2026 - Projet SpeedRun G9
-    </footer>
-</body>
-</html>
-EOT;
-}
-?>

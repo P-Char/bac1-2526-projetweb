@@ -13,18 +13,23 @@ function creation_page($title, $bodyContent) {
     EOT;
 
     $formulaire_navigation = <<<EOT
-<form method="GET">
-    <button type="submit" formaction="Accueil.php">Masked</button>
-    <button type="submit" formaction="Boutique.php" name="boutique">Boutique</button>
-    <button type="submit" formaction="DevBlog.php">Devblog</button>
-    <button type="submit" formaction="Lore.php">Lore</button>
-    <button type="submit" formaction="SpeedRun.php">SpeedRun</button>
-    <!--- Aller vers la page login -->
-    <button type="submit" formaction="Login.php">Connection</button>
-    <!--- Déconnection explicite --->
-    <input type="submit" formaction="Login.php" name="logout" value="Se déconnecter" /> <br>
-</form>
-EOT;
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="Accueil.php" class="logo">Masked</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="Boutique.php" class="btn">Boutique</a>
+            <a href="DevBlog.php" class="btn">Devblog</a>
+            <a href="Lore.php" class="btn">Lore</a>
+            <a href="SpeedRun.php" class="btn">SpeedRun</a>
+            <!--- Aller vers la page login -->
+            <a href="Login.php" class="btn">Connection</a>
+            <!--- Déconnection explicite --->
+            <a href="Login.php?logout=1" class="logout">Se déconnecter</a>
+        </div>
+    </nav> 
+    EOT;
 
     $fin_html = <<<EOT
         </body>

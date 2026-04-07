@@ -1,7 +1,78 @@
 .hero {
-  background-image: url('images/Page_Accueil_Site.png');
+  background-image: url('../images/Page_Accueil_Site.png');
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   height: 100vh;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  position: relative; /* utile pour futurs effets */
+  z-index: 1; /* pour être au-dessus de l'image de fond */
 }
 
+.hero h1 {
+  font-size: 4rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin: 10px 0;
+  font-weight: 800;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* gauche ↔ droite */
+  align-items: center;
+
+  position: absolute; /* pour qu'il soit au-dessus de l'image */
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  padding: 20px 40px;
+  z-index: 10; /* pour être au-dessus de l'image */
+}
+
+/* LOGO À GAUCHE */
+.nav-left .logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 10px black;
+}
+
+/* LIENS À DROITE */
+.nav-right a{
+  margin-left: 20px;
+  padding: 8px 15px;
+
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 6px;
+
+  text-shadow: 0 0 5px black;
+  transition: 0.2s;
+}
+
+.nav-right a:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: white;
+}

@@ -4,14 +4,16 @@ require_once "connectdb.php";
 
 session_start();
 
-debug();
-$body = "";
+//debug();  
+$body = <<<EOT
+
+EOT;
 
 $sTitre = <<<EOT
-<h1>MASKED INTERACTIVE!</h1>
-<h2>Embarquez dans une aventure platformer 2D épique</h2>
-<div class="hero"></div>
-<img src="images/Page_Accueil_Site.png" alt="ImagePrincipale" width="400">
+<div class="hero">
+    <h1>MASKED INTERACTIVE!</h1>
+    <h2>Embarquez dans une aventure platformer 2D épique</h2>
+</div>
 EOT;
 
  $formulaire1 = <<<EOT
@@ -52,5 +54,5 @@ EOT;
 
 $body .= $sTitre . $formulaire1 . $sSousPartie . $sPlatforme . $sContact;
 
-creation_page("Accueil", $body);
+creation_page("Accueil", $body, '<link rel="stylesheet" href="css/accueil.css">');
 ?>
