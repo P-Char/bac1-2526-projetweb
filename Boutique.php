@@ -1,26 +1,15 @@
-
 <?php
 
 session_start();
 require_once('fonction.php');
 
-if(!isset($_SESSION['panier']))
-{
-    $_SESSION['panier'] = [];
-}
+$body = "";
 
-if(empty($_SESSION['ajouter_item']))
-{
-    header('Location: ajouter_item_boutique.php');
-    exit;
-}
-
-
-$body = <<<hola
-        <link rel="stylesheet" href="css/boutique.css">
+$body .= <<<hola
+        <link rel="stylesheet" href="css/boutique.css">       
         
         <header>
-            <nav>
+            <nav class="navboutique">
                 <h1>Boutique</h1>
                 <div class="panier">
                     <a href="panier.php">
@@ -28,19 +17,85 @@ $body = <<<hola
                     </a>
                 </div>
             </nav>
-        </header> 
+        </header>
+hola;
+
+$Login = $_SESSION['username'] ?? null;
+
+if(role($dbh,$Login) == 'Dev')
+{ 
+    
+    $body .= <<< hola
+    <div class="grilledev">
+        <div class="developpeur">
+            <h3>Ajouter un article</h3>
+            <form method="POST" enctype="multipart/form-data">
+                Type <select name="type">
+                        <option value="vetement">vetement
+                        <option value="objet">objet
+                    </select> <br>
+                Nom <input type="text" name="nom" required> <br>
+                Description <input type="text" name="description" required><br>
+                Prix <input type="number" name="prix" min=1 required><br>
+                Image <input type="file" name="image" required><br>
+                Quantite <input type="number" name="quantite" min=1 required><br>
+                <button type="submit" name="ajouter"> Ajouter </button>
+            </form>
+        </div>
+    </div>
+    hola;
+      
+    if(isset($_POST['ajouter']))
+    {
+        if(!isset($_FILES['image']) || $_FILES['image']['error'] != 0)
+        {
+            echo "Erreur upload image";
+            exit;
+        }
+     
+        $type = $_POST['type'];
+        $nom = $_POST['nom'];
+        $description = $_POST['description'];
+        $prix = $_POST['prix'];
+        $quantite = $_POST['quantite'];
+        $imageName = $_FILES['image']['name'];
+
+        $extension = strtolower(pathinfo($imageName, PATHINFO_EXTENSION));
+        $extensionsAutorisees = ['jpg', 'jpeg', 'png', 'webp'];
+
+        if(!in_array($extension, $extensionsAutorisees))
+        {
+            echo 'Extension pas autorisé';
+            exit;
+        }
+
+        $tmpName = $_FILES['image']['tmp_name'];
+        
+        if(getimagesize($tmpName) === false)
+        {
+            echo "Fichier invalide";
+            exit;
+        }
+
+        $nouveauNom = uniqid() . '.' . $extension;
+        $chemin = 'images/' . $nouveauNom;
+
+        move_uploaded_file($tmpName, $chemin);
+        ajouter_article($dbh, $type, $nom, $description, $prix, $chemin, $quantite);
+
+        echo 'article ajouté';
+        header("Location: " . $_SERVER['PHP_SELF']);
+        exit;
+    }
+}
+
+
+$body .= <<< hola
         <section class="sgrille">
             <div class="grille">  
 hola;
 
 $produits = boutique($dbh);
-
-if ($produits == null)
-{
-    $_SESSION['ajouter_item'] = false;
-    header("Location: ajouter_item_boutique.php");
-    exit;
-}
 
 foreach ($produits as $p)
 {   

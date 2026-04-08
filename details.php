@@ -13,8 +13,7 @@ $body = <<<hola
         <title>Details</title>
         <link rel="stylesheet" href="css/boutique.css">
         <header>
-            <nav>
-                <h1>Boutique</h1>
+            <nav class="navboutique">
                 <div class="panier">
                     <a href="panier.php">
                         <img src="images/panier.png" alt="" width="90%">
