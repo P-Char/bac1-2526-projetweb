@@ -1,5 +1,4 @@
 <?php
-
 session_start();
 require_once('fonction.php');
 
@@ -7,7 +6,6 @@ $body = "";
 
 $body .= <<<hola
         <link rel="stylesheet" href="css/boutique.css">       
-        
         <header>
             <nav class="navboutique">
                 <h1>Boutique</h1>
@@ -20,30 +18,44 @@ $body .= <<<hola
         </header>
 hola;
 
+$produits = boutique($dbh);
+
+$supprimer = '<select name="supprimer[]" value multiple>';
+foreach ($produits as $p)
+{
+    $supprimer .= " <option value='{$p['id']}'>{$p['nom']}";
+}
+$supprimer .= '</select>';
+
 $Login = $_SESSION['username'] ?? null;
 
-if(role($dbh,$Login) == 'Dev')
+if(role($dbh,$Login) == 2)
 { 
-    
     $body .= <<< hola
-    <div class="grilledev">
-        <div class="developpeur">
-            <h3>Ajouter un article</h3>
-            <form method="POST" enctype="multipart/form-data">
-                Type <select name="type">
-                        <option value="vetement">vetement
-                        <option value="objet">objet
-                    </select> <br>
-                Nom <input type="text" name="nom" required> <br>
-                Description <input type="text" name="description" required><br>
-                Prix <input type="number" name="prix" min=1 required><br>
-                Image <input type="file" name="image" required><br>
-                Quantite <input type="number" name="quantite" min=1 required><br>
-                <button type="submit" name="ajouter"> Ajouter </button>
-            </form>
+        <div class="grilledev">
+            <div class="developpeur">
+                <h3>Ajouter un article</h3>
+                <form method="POST" enctype="multipart/form-data">
+                    Type <select name="type">
+                            <option value="vetement">vetement
+                            <option value="objet">objet
+                        </select> <br>
+                    Nom <input type="text" name="nom" required> <br>
+                    Description <input type="text" name="description" required><br>
+                    Prix <input type="number" name="prix" min=1 required><br>
+                    Image <input type="file" name="image" required><br>
+                    Quantite <input type="number" name="quantite" min=1 required><br>
+                    <button type="submit" name="ajouter"> Ajouter </button><br><br>
+                </form>
+                <form method="POST">
+                    <h3>Supprimer un article</h3><br>
+                    {$supprimer}
+                    <button type="submit" name="supprimer_art">Supprimer</button>
+                </form> 
+            </div>
         </div>
-    </div>
     hola;
+
       
     if(isset($_POST['ajouter']))
     {
@@ -92,30 +104,31 @@ if(role($dbh,$Login) == 'Dev')
 
 $body .= <<< hola
         <section class="sgrille">
-            <div class="grille">  
+                <div class="grille">  
 hola;
-
-$produits = boutique($dbh);
 
 foreach ($produits as $p)
 {   
     if ($p['quantite'] > 0)
     {
+        $nom = $p['nom'];
+
         $body .= <<< hola
                 <div class="produit">
-                    <div class="image">
-                        <img src= {$p['image']} alt="" width="100%">
-                    </div>
-                    <div class="textes">
-                        <h4 class="prodName">{$p['nom']}</h4>
-                        <p class="description">{$p['description']}.</p>
-                        <h4 class="prix">{$p['prix']}€</h4> 
-                        <h5>Quantité: {$p['quantite']}<h5>
-                    </div>
-                    <div class="boutons">
-                        <button class="details" onclick="window.location.href='details.php?id={$p['id']}'">Details</button>
-                        
-                    </div>
+                    
+                        <div class="image">
+                            <img src= {$p['image']} alt="" width="100%">
+                        </div>
+                        <div class="textes">
+                            
+                            <h4 class="prodName">{$p['nom']}</h4>
+                            <p class="description">{$p['description']}.</p>
+                            <h4 class="prix">{$p['prix']}€</h4> 
+                            <h5>Quantité: {$p['quantite']}<h5>
+                        </div>
+                        <div class="boutons">
+                            <button class="details" onclick="window.location.href='details.php?id={$p['id']}'">Details</button>    
+                        </div>
                 </div>
         hola;
     }
@@ -131,21 +144,31 @@ foreach ($produits as $p)
                         <h4 class="prodName">{$p['nom']}</h4>
                         <p class="description">{$p['description']}.</p>
                         <h4 class="prix">{$p['prix']}€</h4> 
-                        <h5>Quantité: 0/{$noStock}<h5>
+                        <h5>Quantité: 0/{$noStock}</h5>
                     </div>
                     <div class="boutons">
-                        <button class="details" onclick="window.location.href='details.php?id={$p['id']}'">Details</button>
+                        <button type="button" class="details" onclick="window.location.href='details.php?id={$p['id']}'">Details</button>
                         
                     </div>
                 </div>
         hola;
     }
 }
+    $body .= <<<hola
+                </div>
+        </selection>
+    hola;
 
-$body .= <<<hola
-                
-            </div>
-        </section>
-hola;
+    
+if (isset($_POST['supprimer_art']) && !empty($_POST['supprimer']))
+{
+    //delete_article($dbh, $_POST['supprimer']);
+    foreach ($_POST['supprimer'] as $id)
+    {
+        delete_article($dbh, $id);
+    }
+    header("Location: " . $_SERVER['PHP_SELF']);
+    exit;
+}
 
 creation_page('Boutique', $body);

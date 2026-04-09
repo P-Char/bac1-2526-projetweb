@@ -145,7 +145,13 @@ function role($dbh, $Login)
     return $result ? $result['role'] : null; 
 }
 
-
+function delete_article($dbh, $id)
+{
+    $sQuery = 'DELETE FROM `produits` WHERE id=:id';
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id,PDO::PARAM_INT);
+    $stmt->execute();
+}
 
 
 
