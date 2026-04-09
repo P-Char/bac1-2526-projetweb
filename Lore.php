@@ -21,5 +21,5 @@ Soudain une vision lui dit de retrouvez les 3 autres masques disparus et reconst
 À mesure que (nom) réunit les masques, il comprend que Les masques ne sont pas juste une arme, Ils sont le cœur vivant de Masked. </p>
 EOT;
 
-creation_page("Lore", $body);
+creation_page("Lore", $body, '<link rel="stylesheet" href="css/Lore.css">');
 ?>

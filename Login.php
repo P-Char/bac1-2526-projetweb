@@ -94,5 +94,5 @@ else // Si la session existe, on est donc authentifié
 $body.= $formulaire.$sError;
 
 
-creation_page("Connection", $body);
+creation_page("Connection", $body, '<link rel="stylesheet" href="css/connection.css">');
 ?>

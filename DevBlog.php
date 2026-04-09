@@ -5,9 +5,6 @@ require_once "fonction.php";
 
 
 $body = <<<EOT
-
-<link rel="stylesheet" href="css/DevBlog.css">
-
 <h1>DevBlog</h1>
 <h2>Meet the team behind Masked!</h2>
 
@@ -43,6 +40,6 @@ $body = <<<EOT
 EOT;
 
 
-creation_page("DevBlog", $body);
+creation_page("DevBlog", $body, '<link rel="stylesheet" href="css/DevBlog.css">');
 
 ?>
