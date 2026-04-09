@@ -6,8 +6,6 @@ require_once('fonction.php');
 $body = "";
 
 $body .= <<<hola
-        <link rel="stylesheet" href="css/boutique.css">       
-        
         <header>
             <nav class="navboutique">
                 <h1>Boutique</h1>
@@ -148,4 +146,4 @@ $body .= <<<hola
         </section>
 hola;
 
-creation_page('Boutique', $body);
+creation_page('Boutique', $body, '<link rel="stylesheet" href="css/boutique.css">');

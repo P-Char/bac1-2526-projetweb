@@ -1,13 +1,14 @@
 <?php
 require_once('connectdb.php');
-function creation_page($title, $bodyContent) {
+function creation_page($title, $bodyContent, $lien_css) {
     
     $debut_html = <<<EOT
     <!doctype html>
     <html>
         <head>
             <title>$title</title>
-            <link rel="stylesheet" href="css/accueil.css">
+            <link rel="stylesheet" href="css/nav_bar.css">
+            {$lien_css}
         </head>
         <body>
     EOT;
