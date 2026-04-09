@@ -5,10 +5,7 @@ require_once('fonction.php');
 $body = "";
 
 $body .= <<<hola
-<<<<<<< HEAD
-        <link rel="stylesheet" href="css/boutique.css">       
-=======
->>>>>>> 649bec794b0a7c092cdc025cd04368040d74a6f5
+
         <header>
             <nav class="navboutique">
                 <h1>Boutique</h1>

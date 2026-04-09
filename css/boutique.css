@@ -138,3 +138,18 @@ button:hover{
     cursor: pointer;
 }
 
+.grillepaie{
+    background-color: white;
+    max-width: 350px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    border-radius: 5px;
+
+}
+
+.grillepaie input{
+    
+    display: flex;
+}
