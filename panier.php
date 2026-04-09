@@ -15,10 +15,20 @@ if (empty($_SESSION['panier']))
         </form>';
     exit;
 }
+$body = <<<hola
+            <nav class="navboutique">
+                <a href="Boutique.php">
+                    <h1>Boutique</h1>
+                </a>
+                <div class="panier">
+                    <a href="panier.php">
+                        <img src="images/panier.png" alt="" width="90%">
+                    </a>
+                </div>
+            </nav>
+hola;
 
-$body = <<<EOT
-<link rel="stylesheet" href="css/boutique.css">
-
+$body .= <<<EOT
 <a href="Boutique.php">
     <button type="submit">Continuer à acheter</button>
 </a>
@@ -91,4 +101,4 @@ $body .= <<<hola
         </form>
 hola;
 
-creation_page("Panier", $body);
+creation_page("Panier", $body,'<link rel="stylesheet" href="css/boutique.css">');

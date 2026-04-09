@@ -2,6 +2,25 @@
 session_start();
 require_once("fonction.php");
 
+$body = <<<hola
+        
+        <title>Paiement</title>
+        <header>
+            <nav class="navboutique">
+                <a href="Boutique.php">
+                    <h1>Boutique</h1>
+                </a>
+                <div class="panier">
+                    <a href="panier.php">
+                        <img src="images/panier.png" alt="" width="90%">
+                    </a>
+                </div>
+            </nav>
+        </header>
+hola;
+
+
+
 $message="";
 if(isset($_SESSION['username']))
 {
@@ -29,20 +48,21 @@ if(isset($_SESSION['username']))
         hola;
     }
 
-    $body = <<<EOT
-        <link rel="stylesheet" href="css/boutique.css">
+    $body .= <<<EOT
+        
         <a href="Boutique.php">
             <button type="submit">Continuer à acheter</button>
         </a>
-
-        <form method="POST" action="Paiement.php">
-            Nom :<input type="text" name="nom"><br>
-            Prenom :<input type="text" name="prenom"><br>
-            Mail : <input type="email" name="mail" required><br> 
-            Adresse : <input type="text" name="adresse" required><br>
-            <input type="submit" name="submit" value="Valider"> 
-            $message
-        </form>
+        <div class="grillepaie">
+            <form method="POST" action="Paiement.php">
+                Nom :<input type="text" name="nom"><br>
+                Prenom :<input type="text" name="prenom"><br>
+                Mail : <input type="email" name="mail" required><br> 
+                Adresse : <input type="text" name="adresse" required><br>
+                <input type="submit" name="submit" value="Valider"> 
+                $message
+            </form>
+        </div>
     EOT;
 }
 else
@@ -51,4 +71,4 @@ else
     exit;
 }
 
-creation_page("Paiement", $body);
+creation_page("Paiement", $body, '<link rel="stylesheet" href="css/boutique.css">');

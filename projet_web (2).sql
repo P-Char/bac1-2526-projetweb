@@ -55,10 +55,10 @@ CREATE TABLE `produits` (
 --
 
 INSERT INTO `produits` (`id`, `type`, `nom`, `description`, `prix`, `image`, `quantite`) VALUES
-(1, 'vetement', 't-shirt', 'description', 45, 'images/TshirtEau.png', 10),
-(2, 'vetement', 't-shirt', 'description', 45, 'images/TshirtAir.png', 10),
-(3, 'vetement', 't-shirt', 'description', 45, 'images/TshirtFire.png', 10),
-(4, 'vetement', 't-shirt', 'description', 45, 'images/TshirtForet.png', 10),
+(1, 'vetement', 'T-shirt Eau', 'description', 45, 'images/TshirtEau.png', 10),
+(2, 'vetement', 'T-shirt Air', 'description', 45, 'images/TshirtAir.png', 10),
+(3, 'vetement', 'T-shirt Feu', 'description', 45, 'images/TshirtFire.png', 10),
+(4, 'vetement', 'T-shirt Foret', 'description', 45, 'images/TshirtForet.png', 10),
 (5, 'vetement', 'Combo t-shirts', 'description', 125, 'images/ComboTshirt.png', 10),
 (6, 'vetement', 'Pull', 'description', 65, 'images/Pull.png', 10),
 (7, 'objet', 'Manette Xbox', 'description', 69, 'images/manetteXbox.png', 10),
@@ -84,7 +84,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`ID`, `Login`, `Password`, `Role`) VALUES
-(1, 'Admin', 'admin1234', '3'),
+(1, 'Admin', 'admin1234', '2'),
 (2, 'Dev', 'Dev1234', '2'),
 (3, 'Guest', 'guest1234', '0'),
 (6, 'Adel', 'adel1234', '1');
@@ -92,6 +92,10 @@ INSERT INTO `user` (`ID`, `Login`, `Password`, `Role`) VALUES
 --
 -- Index pour les tables déchargées
 --
+ 
+-- 2 => Admin
+-- 1 => User
+-- 0 => Guest
 
 --
 -- Index pour la table `produits`
