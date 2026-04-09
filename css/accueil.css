@@ -1,9 +1,17 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 .hero {
   background-image: url('../images/Page_Accueil_Site.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   height: 100vh;
+  margin: 0;
+  padding: 0;
   width: 100%;
 
   display: flex;
@@ -43,7 +51,7 @@
   left: 0;
   width: 100%;
 
-  padding: 20px 40px;
+  padding: 20px 20px;
   z-index: 10; /* pour être au-dessus de l'image */
 }
 
@@ -55,10 +63,13 @@
   text-shadow: 0 0 10px black;
 }
 
+.nav-right {
+  padding-right: 40px;
+}
 /* LIENS À DROITE */
 .nav-right a{
-  margin-left: 20px;
-  padding: 8px 15px;
+  margin-right: 20px;
+  padding: 8px 14px;
 
   color: white;
   text-decoration: none;
@@ -71,8 +82,52 @@
   text-shadow: 0 0 5px black;
   transition: 0.2s;
 }
+/* Supprime l'espace inutile après le dernier bouton */
+.nav-right a:last-child {
+  margin-right: 0;
+}
 
 .nav-right a:hover {
   background: rgba(255,255,255,0.2);
   border-color: white;
+}
+
+.hero-buttons {
+  margin-top: 60px; /* espace sous le h2 */
+  display: flex;
+  gap: 20px; /* espace entre les deux boutons */
+}
+
+/* Bouton principal */
+.btn-primary {
+  padding: 16px 28px;
+  background: #4a90e2; /* bleu */
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  transition: 0.2s;
+}
+
+/* Bouton secondaire */
+.btn-secondary {
+  padding: 16px 28px;
+  background: rgba(255,255,255,0.3);
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: 0.2s;
+}
+
+/* Effets hover */
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.4);
 }

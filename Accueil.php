@@ -9,18 +9,20 @@ $body = <<<EOT
 
 EOT;
 
+ $formulaire1 = <<<EOT
+<div class="hero-buttons">
+    <a class="btn-primary">Commencer à jouer</a>
+    <a href="Lore.php" class="btn-secondary">Découvrir l'histoire</a>
+</div>
+EOT;
+
 $sTitre = <<<EOT
 <div class="hero">
     <h1>MASKED INTERACTIVE!</h1>
     <h2>Embarquez dans une aventure platformer 2D épique</h2>
-</div>
-EOT;
 
- $formulaire1 = <<<EOT
-<form method="GET">
-    <input type="submit" value="Commencer à jouer" />
-    <input type="submit" formaction="Lore.php" value="Découvrir l'histoire" />
-</form>
+    $formulaire1
+</div>
 EOT;
 
 $sSousPartie = <<<EOT
@@ -52,7 +54,7 @@ $sContact = <<<EOT
 </form>
 EOT;
 
-$body .= $sTitre . $formulaire1 . $sSousPartie . $sPlatforme . $sContact;
+$body .= $sTitre . $sSousPartie . $sPlatforme . $sContact;
 
 creation_page("Accueil", $body, '<link rel="stylesheet" href="css/accueil.css">');
 ?>

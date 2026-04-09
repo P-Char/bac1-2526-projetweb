@@ -47,7 +47,7 @@ if(isset($_SESSION['username']))
 }
 else
 {
-    header("Location: Inscription.php");
+    header("Location: Login.php");
     exit;
 }
 

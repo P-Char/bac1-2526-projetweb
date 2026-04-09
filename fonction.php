@@ -54,15 +54,8 @@ function debug(){
  }
 
  // ajouter des articles dans la DB
-function ajouter_article($list, $dbh)
+function ajouter_article($dbh, $type, $nom, $description, $prix, $image, $quantite)
 {
-    $type = $list[0];
-    $nom = $list[1];
-    $description = $list[2];
-    $prix = $list[3];
-    $image = $list[4];
-    $quantite = $list[5];
-
     $sQuery = "INSERT INTO produits (type, nom, description, prix, image, quantite) VALUES (:type, :nom, :description, :prix, :image, :quantite)";
     $stmt = $dbh->prepare($sQuery);
     $stmt->bindParam(':type',$type,PDO::PARAM_STR);
@@ -139,6 +132,26 @@ function panier_vendu()
         unset($_SESSION['panier']);
     }    
 }
+
+function role($dbh, $Login)
+{
+    $sQuery = 'SELECT role FROM user WHERE Login=:Login';
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':Login',$Login,PDO::PARAM_STR);
+    $stmt->execute();
+
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    return $result ? $result['role'] : null; 
+}
+
+
+
+
+
+
+
+
 
 ?>
 
