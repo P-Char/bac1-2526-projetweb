@@ -2,6 +2,10 @@
 session_start();
 require_once("fonction.php");
 
+if(!isset($_SESSION['panier']))
+{
+    $_SESSION['panier'] = [];
+}
 
 if (empty($_SESSION['panier']))
 {

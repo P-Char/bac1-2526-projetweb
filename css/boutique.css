@@ -1,20 +1,25 @@
-
+body{
+    background-color: #0f172a;;
+}
 
 *{
+    
     margin: 0px;
     padding: 0px;
     font-family: "Quicksand", sans-serif;
     transition: all .2s linear;
 }
 
-nav {
+.navboutique {
     background-color: red;
-    height: 70px;
+    height: 90px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-left: 30px;
     padding-right: 30px;
+    margin-top: 90px;
+    
 }
 
 nav h1{
@@ -49,11 +54,29 @@ nav h1{
     max-width: 1000px;
 }
 
+.grilledev{
+    background-color: white;
+    max-width: 350px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    border-radius: 12px;
+}
+
+.developpeur{
+    display: center;
+    justify-content: center;
+
+}
+
+
 .produit{
     width: 150px;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: gray 2px 0px 8px; 
+    background-color: white;
 }   
 
 .image{
