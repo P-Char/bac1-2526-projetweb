@@ -2,11 +2,9 @@
 require_once "fonction.php";
 require_once "connectdb.php";
 session_start();
-debug();
+// debug();
 
-$body = <<<EOT
-<h1>Connection</h1>
-EOT;
+$body = "";
 
 // Si la session n'existe pas, on doit se connecter
 if (!isset($_SESSION['username'])){
@@ -65,13 +63,24 @@ if (!isset($_SESSION['username'])){
             }
         }
         $formulaire = <<<EOT
-        <form action="" method="post">
-            Login <input type="text" name="login" /> <br>
-            Password <input type="password" name="Password" /> <br>
-            Se souvenir de moi <input type="checkbox" name="souvenir" /> <br>
-            <input type="submit" name="validation" value="Identifiez-vous" /> <br>
-            <button type="submit" formaction="Inscription.php"> S'inscrire </button>
-        </form>
+        <div class="form-container">
+            <h1>Connexion</h1>
+
+            <form action="" method="post">
+                <input type="text" name="login" placeholder="Votre login"/>
+
+                <input type="password" name="Password" placeholder="Votre mot de passe"/>
+                
+                <div class="checkbox-line">
+                    <input type="checkbox" name="remember">
+                    <label>Se souvenir de moi</label>
+                </div>
+
+                <input type="submit" name="validation" value="Identifiez-vous" />
+
+                <button type="submit" formaction="Inscription.php"> S'inscrire </button>
+            </form>
+        </div> 
         EOT;   
 }
 else // Si la session existe, on est donc authentifié
