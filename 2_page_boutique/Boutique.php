@@ -1,7 +1,7 @@
 <?php
+require_once('../7_fichier_fonction/fonction.php');
 session_start();
-require_once('fonction.php');
-
+//debug();
 $body = "";
 
 $body .= <<<hola
@@ -11,7 +11,7 @@ $body .= <<<hola
                 <h1>Boutique</h1>
                 <div class="panier">
                     <a href="panier.php">
-                        <img src="images/panier.png" alt="" width="90%">
+                        <img src="images_boutique/panier.png" alt="" width="90%">
                     </a>
                 </div>
             </nav>
@@ -90,7 +90,7 @@ if(role($dbh,$Login) == 2)
         }
 
         $nouveauNom = uniqid() . '.' . $extension;
-        $chemin = 'images/' . $nouveauNom;
+        $chemin = 'images_boutique/' . $nouveauNom;
 
         move_uploaded_file($tmpName, $chemin);
         ajouter_article($dbh, $type, $nom, $description, $prix, $chemin, $quantite);
@@ -171,4 +171,4 @@ if (isset($_POST['supprimer_art']) && !empty($_POST['supprimer']))
     exit;
 }
 
-creation_page('Boutique', $body, '<link rel="stylesheet" href="css/boutique.css">');
+creation_page('Boutique', $body, '<link rel="stylesheet" href="../css/boutique.css">');

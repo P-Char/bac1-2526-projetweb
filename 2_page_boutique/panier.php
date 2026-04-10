@@ -1,6 +1,7 @@
 <?php
+require_once('../7_fichier_fonction/fonction.php');
 session_start();
-require_once("fonction.php");
+
 
 if(!isset($_SESSION['panier']))
 {
@@ -21,7 +22,7 @@ if (empty($_SESSION['panier']))
         </div>
     hola;
 
-    creation_page("Panier", $body,'<link rel="stylesheet" href="css/panier.css">');
+    creation_page("Panier", $body,'<link rel="stylesheet" href="../css/panier.css">');
     exit;
 }
 
@@ -33,7 +34,7 @@ $body .= <<<hola
                 </a>
                 <div class="panier">
                     <a href="panier.php">
-                        <img src="images/panier.png" alt="" width="90%">
+                        <img src="images_boutique/panier.png" alt="" width="90%">
                     </a>
                 </div>
             </nav>
@@ -54,7 +55,7 @@ $total = 0;
 
 foreach ($_SESSION['panier'] as $index => $item)
 {
-    $image = $item['image'] ?? "images/defaut.png";
+    $image = $item['image'] ?? "images_boutique/defaut.png";
     $qte = $item['quantite'] ?? 1;
 
     $total += $item['prix'] * $qte;
@@ -99,9 +100,6 @@ foreach ($_SESSION['panier'] as $index => $item)
                         <input type="checkbox" name="supprimer[]" value="$index" id="sup$index">
                         <label for="sup$index">Supprimer</label>
                     </div>
-
-                
-                
             </div>
         </div>
     </div>
@@ -118,4 +116,4 @@ $body .= <<<hola
         </form>
 hola;
 
-creation_page("Panier", $body,'<link rel="stylesheet" href="css/panier.css">');
+creation_page("Panier", $body,'<link rel="stylesheet" href="../css/panier.css">');

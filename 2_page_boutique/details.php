@@ -1,6 +1,5 @@
 <?php
-
-require_once('fonction.php');
+require_once('../7_fichier_fonction/fonction.php');
 session_start();
 
 $id =$_GET['id'];
@@ -17,7 +16,7 @@ $body = <<<hola
                 </a>
                 <div class="panier">
                     <a href="panier.php">
-                        <img src="images/panier.png" alt="" width="90%">
+                        <img src="images_boutique/panier.png" alt="" width="90%">
                     </a>
                 </div>
             </nav>
@@ -107,5 +106,5 @@ else
 
 
 
-creation_page("Details", $body,'<link rel="stylesheet" href="css/details.css">');
+creation_page("Details", $body,'<link rel="stylesheet" href="../css/details.css">');
 ?>

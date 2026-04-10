@@ -1,6 +1,7 @@
 <?php
+require_once('../7_fichier_fonction/fonction.php');
 session_start();
-require_once("fonction.php");
+
 
 $body = <<<hola
         
@@ -12,7 +13,7 @@ $body = <<<hola
                 </a>
                 <div class="panier">
                     <a href="panier.php">
-                        <img src="images/panier.png" alt="" width="90%">
+                        <img src="images_boutique/panier.png" alt="" width="90%">
                     </a>
                 </div>
             </nav>
@@ -71,4 +72,4 @@ else
     exit;
 }
 
-creation_page("Paiement", $body, '<link rel="stylesheet" href="css/boutique.css">');
+creation_page("Paiement", $body, '<link rel="stylesheet" href="../css/boutique.css">');

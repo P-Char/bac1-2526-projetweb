@@ -1,0 +1,79 @@
+
+body {
+    margin-top: 100px;
+    background: radial-gradient(circle at top, #f9859e 0, #a4468e 45%, #1b1024 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Conteneur principal */
+form {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    background: radial-gradient(circle at top, #f9859e 0, #a4468e 45%, #1b1024 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Titres */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 4rem;
+    color: white;
+    text-shadow: 0 0 10px black;
+    margin: 10px 0;
+    font-weight: 800;
+}
+
+h3 {
+    margin-top: 25px;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+/* Textareas transformés par CKEditor */
+textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    font-size: 1rem;
+}
+
+/* Bouton Enregistrer */
+button[type="submit"] {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 25px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.4);
+}
+
+/* Espacement général */
+form > * {
+    width: 100%;
+}
+
+.message-ok {
+    text-align: center;
+    color: white;
+    font-size: 1.2rem;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
