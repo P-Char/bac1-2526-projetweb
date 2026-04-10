@@ -19,7 +19,7 @@ else{
             $stmt=$dbh->prepare($sQuery);
             $stmt->execute([$contenu, $cle]);
         }
-        $message = "<p style='color:green;'>Modification enregistrées</p>";
+        $message = "<p class='message-ok'>Modification enregistrées</p>";
     }
     // 1 On charge le contenu depuis la base de db
     $sHeroTitre = getContenuAccueil("hero_titre", $dbh);
@@ -38,44 +38,44 @@ else{
     <form method="POST">
 
         <h3>Titre Hero</h3>
-        <textarea name="hero_titre">$sHeroTitre</textarea>
+        <textarea id="hero_titre" name="hero_titre">$sHeroTitre</textarea>
 
         <h3>Sous-Titre Hero</h3>
-        <textarea name="hero_soustitre">$sHeroSousTitre</textarea>
+        <textarea id="hero_soustitre" name="hero_soustitre">$sHeroSousTitre</textarea>
 
         <h3>Titre Inscription</h3>
-        <textarea name="inscription_titre">$sInscription_Titre</textarea>
+        <textarea id="inscription_titre" name="inscription_titre">$sInscription_Titre</textarea>
 
         <h3>Sous-Titre Hero</h3>
-        <textarea name="inscription_soustitre">$sInscription_SousTitre</textarea>
+        <textarea id="inscription_soustitre" name="inscription_soustitre">$sInscription_SousTitre</textarea>
 
         <h3>Titre Trailer</h3>
-        <textarea name="trailer_titre">$sTrailer_Titre</textarea>
+        <textarea id="trailer_titre" name="trailer_titre">$sTrailer_Titre</textarea>
 
         <h3>Titre Plateformes</h3>
-        <textarea name="plateforme_titre">$sPlateforme_Titre</textarea>
+        <textarea id="plateforme_titre" name="plateforme_titre">$sPlateforme_Titre</textarea>
 
         <h3>Titre Contacts</h3>
-        <textarea name="contact_titre">$sContact_Titre</textarea>
+        <textarea id="contact_titre" name="contact_titre">$sContact_Titre</textarea>
 
         <br><br>
         <button type="submit">Enregistrer</button>
     </form>
 
-    <script src="https://cdn.ckeditor.com/4.25.1-lts/standard/ckeditor.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
     <script>
-        CKEDITOR.replace('hero_titre');
-        CKEDITOR.replace('hero_soustitre');
-        CKEDITOR.replace('inscription_titre');
-        CKEDITOR.replace('inscription_soustitre');
-        CKEDITOR.replace('trailer_titre');
-        CKEDITOR.replace('plateforme_titre');
-        CKEDITOR.replace('contact_titre');
+    ClassicEditor.create(document.querySelector('#hero_titre'));
+    ClassicEditor.create(document.querySelector('#hero_soustitre'));
+    ClassicEditor.create(document.querySelector('#inscription_titre'));
+    ClassicEditor.create(document.querySelector('#inscription_soustitre'));
+    ClassicEditor.create(document.querySelector('#trailer_titre'));
+    ClassicEditor.create(document.querySelector('#plateforme_titre'));
+    ClassicEditor.create(document.querySelector('#contact_titre'));
     </script>
     EOT;
 
 }
 
 
-creation_page("Page d'administration", $body, '<link rel="stylesheet" href="css/accueil.css">');
+creation_page("Page d'administration", $body, '<link rel="stylesheet" href="css/admin_accueil.css">');
 ?>
