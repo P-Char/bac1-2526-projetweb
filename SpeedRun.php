@@ -17,7 +17,6 @@ if(isset($_POST['actionPOST']) && $_POST['actionPOST'] === 'envoyerSpeedrun') {
 // 2. Construction du Corps de la page
 $body = <<<EOT
     <h1>Espace SpeedRun</h1>"
-    <link rel="stylesheet" href="css/SpeedRun.css">
 EOT;
 $body .= "<p>Bienvenue ! Ici, vous pouvez uploader vos speedrun et admirer ceux des autres.</p>";
 

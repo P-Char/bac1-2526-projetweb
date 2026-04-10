@@ -55,6 +55,8 @@ function uploadSpeedrun($_file, $_titre) {
         fputcsv($handle, array($_titre, $nomFinal), '|');
         fclose($handle);
         $retour['message'] = '<div style="color:green; font-weight:bold; padding:10px; border:1px solid green;">✅ Vidéo enregistrée avec succès !</div>';
+    header("Location: " . $_SERVER['PHP_SELF']);
+    exit;
     } else {
         $retour['state'] = false;
         $retour['message'] = '<div style="color:red; font-weight:bold; padding:10px; border:1px solid red;">❌ Erreur technique lors du transfert.</div>';

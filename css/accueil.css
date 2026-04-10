@@ -1,9 +1,21 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/****************/
+/* SECTION HERO */
+/****************/
+
 .hero {
   background-image: url('../images/Page_Accueil_Site.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   height: 100vh;
+  margin: 0;
+  padding: 0;
   width: 100%;
 
   display: flex;
@@ -12,8 +24,8 @@
   align-items: center;
   text-align: center;
 
-  position: relative; /* utile pour futurs effets */
-  z-index: 1; /* pour être au-dessus de l'image de fond */
+  position: relative;
+  z-index: 1; 
 }
 
 .hero h1 {
@@ -32,47 +44,283 @@
   font-weight: 500;
 }
 
-
-.navbar {
+.hero-buttons {
+  margin-top: 60px; 
   display: flex;
-  justify-content: space-between; /* gauche ↔ droite */
-  align-items: center;
-
-  position: absolute; /* pour qu'il soit au-dessus de l'image */
-  top: 0;
-  left: 0;
-  width: 100%;
-
-  padding: 20px 40px;
-  z-index: 10; /* pour être au-dessus de l'image */
+  gap: 20px; 
+  z-index: 2;
 }
 
-/* LOGO À GAUCHE */
-.nav-left .logo {
-  font-size: 2rem;
-  font-weight: bold;
-  color: white;
-  text-shadow: 0 0 10px black;
-}
-
-/* LIENS À DROITE */
-.nav-right a{
-  margin-left: 20px;
-  padding: 8px 15px;
-
+/* Bouton principal */
+.btn-primary {
+  padding: 16px 28px;
+  background: #4a90e2; 
   color: white;
   text-decoration: none;
-  font-size: 1.1rem;
-
-  background: rgba(0,0,0,0.4);
-  border: 1px solid rgba(255,255,255,0.6);
+  font-size: 1.3rem;
   border-radius: 6px;
-
+  font-weight: 600;
   text-shadow: 0 0 5px black;
   transition: 0.2s;
 }
 
-.nav-right a:hover {
-  background: rgba(255,255,255,0.2);
-  border-color: white;
+/* Bouton secondaire */
+.btn-secondary {
+  padding: 16px 28px;
+  background: rgba(255,255,255,0.3);
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: 0.2s;
+}
+
+/* Effets hover */
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.4);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    #a4468e 100%
+  );
+  pointer-events: none;
+}
+
+
+/************************/
+/* SECTIONS INSCRIPTION */
+/************************/
+
+.inscription-section {
+  padding: 60px 20px 200px;
+  background: #a4468e;
+  text-align: center;
+  position: relative; 
+}
+
+.inscription-section h1 {
+  font-size: 4rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin: 10px 0;
+  font-weight: 800;
+}
+
+.inscription-section h2 {
+  font-size: 2rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+.inscription-section-buttons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center; 
+  z-index: 2;
+  position: relative;
+}
+
+/* Bouton principal */
+.btn-inscription {
+  padding: 18px 28px;
+  background: #4a90e2; 
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  transition: 0.2s;
+}
+
+/* Effets hover */
+.btn-inscription:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.4);
+}
+
+.inscription-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    #f9859e 100%
+  );
+  pointer-events: none;
+}
+
+/**********************/
+/* SECTION TRAILER */
+/**********************/
+
+.trailer-section {
+  padding: 40px 20px 200px;
+  background: #f9859e; /* même couleur que inscription */
+  text-align: center;
+  position: relative;
+}
+
+.trailer-section h2 {
+  font-size: 2.5rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+.trailer-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.trailer-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trailer-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    #a4468e 100%
+  );
+  pointer-events: none;
+}
+
+/**********************/
+/* SECTIONS PLATFORME */
+/**********************/
+
+.platforme-section {
+  padding: 120px 20px 250px;
+  background: #a4468e;
+  text-align: center;
+  position: relative;
+}
+
+.platforme-section h2 {
+  font-size: 2rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin: 10px 0;
+  font-weight: 500;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+.btn-platforme {
+  display: inline-block;
+  padding: 14px 24px;
+  margin: 10px;
+  background: #4a90e2;
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  transition: 0.2s;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover */
+.btn-platforme:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.4);
+}
+
+.platforme-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    #f9859e 100%
+  );
+  pointer-events: none;
+}
+/********************/
+/* SECTIONS CONTACT */
+/********************/
+
+.contact-section {
+  padding: 5px 20px 100px;
+  background: #f9859e;
+  text-align: center;
+  position: relative;
+}
+
+.contact-section h2 {
+  font-size: 2rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin: 30px 0;
+  font-weight: 500;
+
+  position: relative;
+  z-index: 2;
+}
+
+.btn-contact {
+  padding: 14px 24px;
+  background: rgba(255,255,255,0.3);
+  color: white;
+  margin: 5px;
+  text-decoration: none;
+  font-size: 1.3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: 0.2s;
+}
+
+.btn-contact:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.4);
 }

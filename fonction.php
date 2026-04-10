@@ -1,13 +1,14 @@
 <?php
 require_once('connectdb.php');
-function creation_page($title, $bodyContent) {
+function creation_page($title, $bodyContent, $lien_css) {
     
     $debut_html = <<<EOT
     <!doctype html>
     <html>
         <head>
             <title>$title</title>
-            <link rel="stylesheet" href="css/accueil.css">
+            <link rel="stylesheet" href="css/nav_bar.css">
+            {$lien_css}
         </head>
         <body>
     EOT;
@@ -26,7 +27,7 @@ function creation_page($title, $bodyContent) {
             <!--- Aller vers la page login -->
             <a href="Login.php" class="btn">Connection</a>
             <!--- Déconnection explicite --->
-            <a href="Login.php?logout=1" class="logout">Se déconnecter</a>
+            <a href="Accueil.php?logout=1" class="logout">Se déconnecter</a>
         </div>
     </nav> 
     EOT;
@@ -145,7 +146,13 @@ function role($dbh, $Login)
     return $result ? $result['role'] : null; 
 }
 
-
+function delete_article($dbh, $id)
+{
+    $sQuery = 'DELETE FROM `produits` WHERE id=:id';
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id,PDO::PARAM_INT);
+    $stmt->execute();
+}
 
 
 

@@ -8,12 +8,13 @@ $id =$_GET['id'];
 $produit = prod_by_ID($dbh, $id);
 
 $body = <<<hola
-        <link rel="stylesheet" href="css/boutique.css">
         
         <title>Details</title>
-        <link rel="stylesheet" href="css/boutique.css">
         <header>
             <nav class="navboutique">
+                <a href="Boutique.php">
+                    <h1>Boutique</h1>
+                </a>
                 <div class="panier">
                     <a href="panier.php">
                         <img src="images/panier.png" alt="" width="90%">
@@ -106,5 +107,5 @@ else
 
 
 
-creation_page("Details", $body);
+creation_page("Details", $body,'<link rel="stylesheet" href="css/boutique.css">');
 ?>
