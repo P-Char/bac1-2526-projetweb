@@ -11,6 +11,14 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
+CREATE USER 'Dev'@'localhost' IDENTIFIED BY 'web1234';
+GRANT SELECT, INSERT, UPDATE, DELETE ON *.* TO 'Dev'@'localhost';
+--
+-- Base de données :  `exaioda1`
+--
+CREATE DATABASE IF NOT EXISTS `projet_web` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+USE `projet_web`;
+
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -20,7 +28,6 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `projet_web`
 --
-
 -- --------------------------------------------------------
 
 --
@@ -55,16 +62,16 @@ CREATE TABLE `produits` (
 --
 
 INSERT INTO `produits` (`id`, `type`, `nom`, `description`, `prix`, `image`, `quantite`) VALUES
-(1, 'vetement', 'T-shirt Eau', 'description', 45, 'images/TshirtEau.png', 10),
-(2, 'vetement', 'T-shirt Air', 'description', 45, 'images/TshirtAir.png', 10),
-(3, 'vetement', 'T-shirt Feu', 'description', 45, 'images/TshirtFire.png', 10),
-(4, 'vetement', 'T-shirt Foret', 'description', 45, 'images/TshirtForet.png', 10),
-(5, 'vetement', 'Combo t-shirts', 'description', 125, 'images/ComboTshirt.png', 10),
-(6, 'vetement', 'Pull', 'description', 65, 'images/Pull.png', 10),
-(7, 'objet', 'Manette Xbox', 'description', 69, 'images/manetteXbox.png', 10),
-(8, 'objet', 'Manette PlayStation', 'description', 69, 'images/manettePlay.png', 10),
-(9, 'objet', 'Mug', 'description', 25, 'images/Mug.png', 25),
-(10, 'objet', 'Sticker', 'Description', 2, 'images/Sticker.png', 205);
+(1, 'vetement', 'T-shirt Eau', 'Un t‑shirt imprégné de l’énergie de l’élément Eau. Léger, fluide et apaisant, il rappelle la puissance tranquille des vagues. Parfait pour les joueurs qui préfèrent la stratégie et la maîtrise.', 45, 'images/TshirtEau.png', 10),
+(2, 'vetement', 'T-shirt Air', 'Un vêtement aussi léger que le vent lui‑même. Il symbolise la vitesse, l’agilité et la liberté totale de mouvement. Idéal pour les aventuriers rapides et insaisissables.', 45, 'images/TshirtAir.png', 10),
+(3, 'vetement', 'T-shirt Feu', 'Un t‑shirt vibrant d’énergie, marqué par la force brute de l’élément Feu. Il dégage une aura ardente, parfaite pour les joueurs offensifs et passionnés.', 45, 'images/TshirtFire.png', 10),
+(4, 'vetement', 'T-shirt Foret', 'Un t‑shirt inspiré de la nature profonde. Il évoque la sérénité, la croissance et la connexion avec les créatures du monde sauvage. Parfait pour les joueurs protecteurs et stratégiques.', 45, 'images/TshirtForet.png', 10),
+(5, 'vetement', 'Combo t-shirts', 'Un pack regroupant les quatre éléments fondamentaux. Idéal pour les collectionneurs ou ceux qui veulent afficher leur maîtrise totale des forces du jeu.', 125, 'images/ComboTshirt.png', 10),
+(6, 'vetement', 'Pull', 'Un pull confortable renforcé par une énergie magique discrète. Chaud, robuste et stylé, il accompagne les joueurs dans leurs quêtes les plus longues.', 65, 'images/Pull.png', 10),
+(7, 'objet', 'Manette Xbox', 'Une manette optimisée pour une immersion totale dans le jeu. Réactive, précise et ergonomique, elle permet de contrôler chaque action avec fluidité.', 69, 'images/manetteXbox.png', 10),
+(8, 'objet', 'Manette PlayStation 5', 'Une manette moderne dotée d’un retour haptique immersif. Parfaite pour ressentir chaque élément, chaque impact et chaque mouvement du jeu.', 69, 'images/manettePlay.png', 10),
+(9, 'objet', 'Mug', 'Un mug aux couleurs de l’univers du jeu. Idéal pour accompagner les longues sessions, il garde ton énergie au maximum pendant tes aventures.', 25, 'images/Mug.png', 25),
+(10, 'objet', 'Sticker', 'Un sticker stylisé représentant un symbole du jeu. Parfait pour personnaliser ton matériel, ton PC ou ta manette, et afficher ton appartenance à l’univers.', 2, 'images/Sticker.png', 205);
 
 -- --------------------------------------------------------
 

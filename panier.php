@@ -7,15 +7,26 @@ if(!isset($_SESSION['panier']))
     $_SESSION['panier'] = [];
 }
 
+$body = "";
+
 if (empty($_SESSION['panier']))
 {
-    echo 'panier vide';
-    echo '<form action="Boutique.php" method="POST">
-            <button type="submit">Revenir a la boutique</button>
-        </form>';
+    
+    $body .= <<<hola
+        <div class="paniervide">
+            <p>Panier vide</p>
+            <a href="Boutique.php">
+                <button type="submit">Revenir a la boutique</button>
+            </a>
+        </div>
+    hola;
+
+    creation_page("Panier", $body,'<link rel="stylesheet" href="css/panier.css">');
     exit;
 }
-$body = <<<hola
+
+$body .= <<<hola
+        <header>
             <nav class="navboutique">
                 <a href="Boutique.php">
                     <h1>Boutique</h1>
@@ -26,6 +37,7 @@ $body = <<<hola
                     </a>
                 </div>
             </nav>
+        </header>
 hola;
 
 $body .= <<<EOT
@@ -82,10 +94,15 @@ foreach ($_SESSION['panier'] as $index => $item)
                         <option value="5" $sel5>5</option>
                     </select>
                     <button type="submit" name="update">Mettre a jour</button>
-
-                <input type="checkbox" name="supprimer[]" value=$index>Supprimer
                 
-                </div>
+                    <div class="supprimer-ligne">
+                        <input type="checkbox" name="supprimer[]" value="$index" id="sup$index">
+                        <label for="sup$index">Supprimer</label>
+                    </div>
+
+                
+                
+            </div>
         </div>
     </div>
     hola;
@@ -101,4 +118,4 @@ $body .= <<<hola
         </form>
 hola;
 
-creation_page("Panier", $body,'<link rel="stylesheet" href="css/boutique.css">');
+creation_page("Panier", $body,'<link rel="stylesheet" href="css/panier.css">');

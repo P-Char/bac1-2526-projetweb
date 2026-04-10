@@ -51,7 +51,7 @@ if($produit['quantite'] > 0)
                         
                         <div class="boutons">
                             <input type="hidden" name="id" value="{$produit['id']}">
-                            <button type="submit" class="panier" name="ajouter">Ajouter au panier</button>
+                            <button type="submit" class="bouton-panier" name="ajouter">Ajouter au panier</button>
                         </div> 
 
                 </div> 
@@ -75,7 +75,7 @@ if($produit['quantite'] > 0)
                         
                         <div class="boutons">
                             <input type="hidden" name="id" value="{$produit['id']}">
-                            <button type="submit" class="panier" name="ajouter">Ajouter au panier</button>
+                            <button type="submit" class="bouton-panier" name="ajouter">Ajouter au panier</button>
                         </div> 
                 </div> 
             </form>
@@ -107,5 +107,5 @@ else
 
 
 
-creation_page("Details", $body,'<link rel="stylesheet" href="css/boutique.css">');
+creation_page("Details", $body,'<link rel="stylesheet" href="css/details.css">');
 ?>
