@@ -1,7 +1,7 @@
 <?php
 session_start();
 require_once('fonction.php');
-
+//debug();
 $body = "";
 
 $body .= <<<hola

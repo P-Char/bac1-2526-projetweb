@@ -1,6 +1,8 @@
 <?php
 require_once "fonction.php";
+session_start();
 
+//debug();
 
 
 

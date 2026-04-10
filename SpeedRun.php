@@ -3,6 +3,11 @@
 require_once "fonction.php";
 require_once "fonctionsSpeed.php"; 
 
+session_start();
+
+//debug();
+
+
 $pageEnCours = $_SERVER['PHP_SELF'];
 $messagesUpload = "";
 

@@ -50,6 +50,7 @@ body {
 /* --- Checkbox --- */
 .checkbox-line {
     display: flex;
+    color: #333;
     align-items: center;
     gap: 8px;
     margin: 10px 0 20px 0;

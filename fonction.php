@@ -1,5 +1,6 @@
 <?php
 require_once('connectdb.php');
+
 function creation_page($title, $bodyContent, $lien_css) {
     
     $debut_html = <<<EOT
@@ -13,6 +14,21 @@ function creation_page($title, $bodyContent, $lien_css) {
         <body>
     EOT;
 
+    $adminButton = "";
+
+    if(isset($_SESSION['acces']) && $_SESSION['acces'] == 2){
+        $adminButton = '<a href="admin_accueil.php" class="btn admin-btn">Page Admin</a>';
+    }
+
+    $sBtnConnexion = "";
+    $sBtnDeconnexion = "";
+    if(!isset($_SESSION['username'])){
+        $sBtnConnexion='<a href="Login.php" class="btn">Connection</a>';
+    }
+    else{
+        $sBtnDeconnexion='<a href="Accueil.php?logout=1" class="logout">Se déconnecter</a>';
+    }
+
     $formulaire_navigation = <<<EOT
     <nav class="navbar">
         <div class="nav-left">
@@ -24,10 +40,9 @@ function creation_page($title, $bodyContent, $lien_css) {
             <a href="DevBlog.php" class="btn">Devblog</a>
             <a href="Lore.php" class="btn">Lore</a>
             <a href="SpeedRun.php" class="btn">SpeedRun</a>
-            <!--- Aller vers la page login -->
-            <a href="Login.php" class="btn">Connection</a>
-            <!--- Déconnection explicite --->
-            <a href="Accueil.php?logout=1" class="logout">Se déconnecter</a>
+            $adminButton
+            $sBtnConnexion
+            $sBtnDeconnexion
         </div>
     </nav> 
     EOT;
@@ -53,6 +68,31 @@ function debug(){
         var_dump($_SESSION);
     }
  }
+
+function getContenuAccueil($cle, $dbh){
+    $sQuery = 'SELECT contenu FROM editor_page WHERE cle=?';
+    $stmt = $dbh->prepare($sQuery);
+
+    // On vérifie s'il y a un problème
+    if($stmt->execute([$cle]))
+    {
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    return $row ? $row['contenu'] : "";
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
  // ajouter des articles dans la DB
 function ajouter_article($dbh, $type, $nom, $description, $prix, $image, $quantite)

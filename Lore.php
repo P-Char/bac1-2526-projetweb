@@ -1,5 +1,8 @@
 <?php
 require_once "fonction.php";
+session_start();
+
+//debug();
 
 $body = <<<EOT
 <h1>Lore</h1>
