@@ -13,7 +13,7 @@ $sTitre = <<<EOT
     <h2>Embarquez dans une aventure platformer 2D épique</h2>
 
     <div class="hero-buttons">
-        <a href="#" class="btn-primary">Commencer à jouer</a>
+        <a href="#" class="btn-primary" onclick="return false;">Commencer à jouer</a>
         <a href="Lore.php" class="btn-secondary">Découvrir l'histoire</a>
     </div>
 
@@ -30,26 +30,40 @@ $sInscription = <<<EOT
 </div>
 EOT;
 
+$sTrailer = <<<EOT
+<div class="trailer-section">
+    <h2>Trailer officiel</h2>
+    <div class="trailer-container">
+        <video controls>
+            <source src="video_trailer/trailer_HollowKnight.mp4" type="video/mp4">
+        </video>
+        </iframe>
+    </div>
+</div>
+EOT;
+
 $sPlatforme = <<<EOT
-<div class="platform-section">
+<div class="platforme-section">
     <h2>Nos platformes</h2>
-    <a href="#">Steam</a>
-    <a href="#">Nintendo Switch</a>
-    <a href="#">PlayStation 5</a>
-    <a href="#">Xbox One</a>
-    <a href="#">Epic Games</a>
+        <a href="#" class="btn-platforme" onclick="return false;">Steam</a>
+        <a href="#" class="btn-platforme" onclick="return false;">Nintendo Switch</a>
+        <a href="#" class="btn-platforme" onclick="return false;">PlayStation 5</a>
+        <a href="#" class="btn-platforme" onclick="return false;">Xbox One</a>
+        <a href="#" class="btn-platforme" onclick="return false;">Epic Games</a>
 </div>
 EOT;
 
 $sContact = <<<EOT
-<h2>Contact</h2>
-    <a href="#">Instagram</a>    
-    <a href="#">X</a>    
-    <a href="#">Youtube</a>    
-    <a href="#">Facebook</a>
+<div class="contact-section">
+    <h2>Contact</h2>
+        <a href="#" class="btn-contact" onclick="return false;">Instagram</a>    
+        <a href="#" class="btn-contact" onclick="return false;">X</a>    
+        <a href="#" class="btn-contact" onclick="return false;">Youtube</a>    
+        <a href="#" class="btn-contact" onclick="return false;">Facebook</a>
+</div>
 EOT;
 
-$body .= $sTitre . $sInscription . $sPlatforme . $sContact;
+$body .= $sTitre . $sInscription .$sTrailer . $sPlatforme . $sContact;
 
 creation_page("Accueil", $body, '<link rel="stylesheet" href="css/accueil.css">');
 ?>

@@ -48,7 +48,7 @@ html, body {
   margin-top: 60px; 
   display: flex;
   gap: 20px; 
-  z-index: 20;
+  z-index: 2;
 }
 
 /* Bouton principal */
@@ -107,9 +107,10 @@ html, body {
 /************************/
 
 .inscription-section {
-  padding: 60px 20px;
+  padding: 60px 20px 200px;
   background: #a4468e;
   text-align: center;
+  position: relative; 
 }
 
 .inscription-section h1 {
@@ -132,7 +133,8 @@ html, body {
   margin-top: 40px;
   display: flex;
   justify-content: center; 
-  z-index: 20;
+  z-index: 2;
+  position: relative;
 }
 
 /* Bouton principal */
@@ -170,15 +172,66 @@ html, body {
   pointer-events: none;
 }
 
+/**********************/
+/* SECTION TRAILER */
+/**********************/
+
+.trailer-section {
+  padding: 40px 20px 200px;
+  background: #f9859e; /* même couleur que inscription */
+  text-align: center;
+  position: relative;
+}
+
+.trailer-section h2 {
+  font-size: 2.5rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+.trailer-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.trailer-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trailer-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    #a4468e 100%
+  );
+  pointer-events: none;
+}
 
 /**********************/
 /* SECTIONS PLATFORME */
 /**********************/
 
 .platforme-section {
-  padding: 60px 20px;
-  background: #f9859e;
+  padding: 120px 20px 250px;
+  background: #a4468e;
   text-align: center;
+  position: relative;
 }
 
 .platforme-section h2 {
@@ -187,4 +240,87 @@ html, body {
   text-shadow: 0 0 10px black;
   margin: 10px 0;
   font-weight: 500;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+.btn-platforme {
+  display: inline-block;
+  padding: 14px 24px;
+  margin: 10px;
+  background: #4a90e2;
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  transition: 0.2s;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover */
+.btn-platforme:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.4);
+}
+
+.platforme-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    #f9859e 100%
+  );
+  pointer-events: none;
+}
+/********************/
+/* SECTIONS CONTACT */
+/********************/
+
+.contact-section {
+  padding: 5px 20px 100px;
+  background: #f9859e;
+  text-align: center;
+  position: relative;
+}
+
+.contact-section h2 {
+  font-size: 2rem;
+  color: white;
+  text-shadow: 0 0 10px black;
+  margin: 30px 0;
+  font-weight: 500;
+
+  position: relative;
+  z-index: 2;
+}
+
+.btn-contact {
+  padding: 14px 24px;
+  background: rgba(255,255,255,0.3);
+  color: white;
+  margin: 5px;
+  text-decoration: none;
+  font-size: 1.3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-shadow: 0 0 5px black;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: 0.2s;
+}
+
+.btn-contact:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.4);
 }

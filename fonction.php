@@ -27,7 +27,7 @@ function creation_page($title, $bodyContent, $lien_css) {
             <!--- Aller vers la page login -->
             <a href="Login.php" class="btn">Connection</a>
             <!--- Déconnection explicite --->
-            <a href="Login.php?logout=1" class="logout">Se déconnecter</a>
+            <a href="Accueil.php?logout=1" class="logout">Se déconnecter</a>
         </div>
     </nav> 
     EOT;
