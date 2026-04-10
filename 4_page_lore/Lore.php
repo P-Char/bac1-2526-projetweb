@@ -1,5 +1,6 @@
 <?php
-require_once "fonction.php";
+require_once "../7_fichier_fonction/fonction.php";
+
 session_start();
 
 //debug();

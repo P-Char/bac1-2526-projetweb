@@ -80,16 +80,16 @@ CREATE TABLE `produits` (
 --
 
 INSERT INTO `produits` (`id`, `type`, `nom`, `description`, `prix`, `image`, `quantite`) VALUES
-(1, 'vetement', 'T-shirt Eau', 'description', 45, 'images/TshirtEau.png', 10),
-(2, 'vetement', 'T-shirt Air', 'description', 45, 'images/TshirtAir.png', 10),
-(3, 'vetement', 'T-shirt Feu', 'description', 45, 'images/TshirtFire.png', 10),
-(4, 'vetement', 'T-shirt Foret', 'description', 45, 'images/TshirtForet.png', 10),
-(5, 'vetement', 'Combo t-shirts', 'description', 125, 'images/ComboTshirt.png', 9),
-(6, 'vetement', 'Pull', 'description', 65, 'images/Pull.png', 10),
-(7, 'objet', 'Manette Xbox', 'description', 69, 'images/manetteXbox.png', 9),
-(8, 'objet', 'Manette PlayStation', 'description', 69, 'images/manettePlay.png', 10),
-(9, 'objet', 'Mug', 'description', 25, 'images/Mug.png', 25),
-(10, 'objet', 'Sticker', 'Description', 2, 'images/Sticker.png', 205);
+(1, 'vetement', 'T-shirt Eau', 'description', 45, 'images_boutique/TshirtEau.png', 10),
+(2, 'vetement', 'T-shirt Air', 'description', 45, 'images_boutique/TshirtAir.png', 10),
+(3, 'vetement', 'T-shirt Feu', 'description', 45, 'images_boutique/TshirtFire.png', 10),
+(4, 'vetement', 'T-shirt Foret', 'description', 45, 'images_boutique/TshirtForet.png', 10),
+(5, 'vetement', 'Combo t-shirts', 'description', 125, 'images_boutique/ComboTshirt.png', 9),
+(6, 'vetement', 'Pull', 'description', 65, 'images_boutique/Pull.png', 10),
+(7, 'objet', 'Manette Xbox', 'description', 69, 'images_boutique/manetteXbox.png', 9),
+(8, 'objet', 'Manette PlayStation', 'description', 69, 'images_boutique/manettePlay.png', 10),
+(9, 'objet', 'Mug', 'description', 25, 'images_boutique/Mug.png', 25),
+(10, 'objet', 'Sticker', 'Description', 2, 'images_boutique/Sticker.png', 205);
 
 -- --------------------------------------------------------
 

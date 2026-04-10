@@ -1,6 +1,6 @@
 <?php
-require_once "fonction.php";
-require_once "connectdb.php";
+require_once "../7_fichier_fonction/fonction.php";
+require_once "../0_connection_db/connectdb.php";
 session_start();
 // debug();
 
@@ -37,7 +37,7 @@ if (!isset($_SESSION['username'])){
                     $_SESSION['username'] = $_POST['login'];
                     $row = $stmt->fetch(PDO::FETCH_ASSOC);
                     $_SESSION["acces"] = $row['Role'];
-                    header('Location: Accueil.php');
+                    header('Location: ../1_page_accueil/Accueil.php');
                 }
                 else
                 {
@@ -93,15 +93,12 @@ else // Si la session existe, on est donc authentifié
     }
     else // Sinon l'utilisateur est revenu manuellement sur la page, on le redirige vers la page d'acceuil
     {
-        header('Location: Accueil.php');
+        header('Location: ../1_page_accueil/Accueil.php');
     }
     $dbh = NULL;
 }
 
-
-
 $body.= $formulaire.$sError;
 
-
-creation_page("Connection", $body, '<link rel="stylesheet" href="css/connection.css">');
+creation_page("Connection", $body, '<link rel="stylesheet" href="../css/connection.css">');
 ?>

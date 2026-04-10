@@ -1,5 +1,5 @@
 <?php
-require_once('connectdb.php');
+require_once "../0_connection_db/connectdb.php";
 if(isset($_POST['login']) && isset($_POST['Pwd']))
 {
     //Récupération des données du formulaire + insertion dans la base de données

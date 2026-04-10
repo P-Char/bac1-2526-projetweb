@@ -1,7 +1,8 @@
 <?php
 // SpeedRun.php
-require_once "fonction.php";
-require_once "fonctionsSpeed.php"; 
+require_once "../7_fichier_fonction/fonction.php";
+
+require_once "../7_fichier_fonction/fonctionsSpeed.php"; 
 
 session_start();
 
@@ -39,5 +40,5 @@ $body .= genererListeVideos('liste_videos.txt', "Dernier speedrun");
 $body .= genererListeVideos('meilleurs_temps.txt', " Meilleurs Temps (Sélection Officielle)", "#d4af37");
 
 // 3. Appel de la mise en page finale
-creation_page("SpeedRun", $body, '<link rel="stylesheet" href="css/SpeedRun.css">');
+creation_page("SpeedRun", $body, '<link rel="stylesheet" href="../css/SpeedRun.css">');
 ?>

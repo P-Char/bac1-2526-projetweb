@@ -1,6 +1,6 @@
 <?php
-require_once "fonction.php";
-require_once "connectdb.php";
+require_once "../7_fichier_fonction/fonction.php";
+require_once "../0_connection_db/connectdb.php";
 
 session_start();
 
@@ -24,9 +24,8 @@ $sTitre = <<<EOT
 
     <div class="hero-buttons">
         <a href="#" class="btn-primary" onclick="return false;">Commencer à jouer</a>
-        <a href="Lore.php" class="btn-secondary">Découvrir l'histoire</a>
+        <a href="../4_page_lore/Lore.php" class="btn-secondary">Découvrir l'histoire</a>
     </div>
-
 </div>
 EOT;
 
@@ -38,7 +37,7 @@ $sInscription = <<<EOT
     <h1>$sInscription_Titre</h1>
     <h2>$sInscription_SousTitre</h2>
     <div class="inscription-section-buttons">
-        <a href="inscription.php" class="btn-inscription">S'inscrire</a>
+        <a href="../6_connexion/inscription.php" class="btn-inscription">S'inscrire</a>
     </div>
 </div>
 EOT;
@@ -52,7 +51,6 @@ $sTrailer = <<<EOT
         <video controls>
             <source src="video_trailer/trailer_HollowKnight.mp4" type="video/mp4">
         </video>
-        </iframe>
     </div>
 </div>
 EOT;
@@ -62,11 +60,11 @@ $sPlateforme_Titre = getContenuAccueil("plateforme_titre", $dbh);
 $sPlatforme = <<<EOT
 <div class="platforme-section">
     <h2>$sPlateforme_Titre</h2>
-        <a href="#" class="btn-platforme" onclick="return false;">Steam</a>
-        <a href="#" class="btn-platforme" onclick="return false;">Nintendo Switch</a>
-        <a href="#" class="btn-platforme" onclick="return false;">PlayStation 5</a>
-        <a href="#" class="btn-platforme" onclick="return false;">Xbox One</a>
-        <a href="#" class="btn-platforme" onclick="return false;">Epic Games</a>
+    <a href="#" class="btn-platforme" onclick="return false;">Steam</a>
+    <a href="#" class="btn-platforme" onclick="return false;">Nintendo Switch</a>
+    <a href="#" class="btn-platforme" onclick="return false;">PlayStation 5</a>
+    <a href="#" class="btn-platforme" onclick="return false;">Xbox One</a>
+    <a href="#" class="btn-platforme" onclick="return false;">Epic Games</a>
 </div>
 EOT;
 
@@ -75,14 +73,14 @@ $sContact_Titre = getContenuAccueil("contact_titre", $dbh);
 $sContact = <<<EOT
 <div class="contact-section">
     <h2>$sContact_Titre</h2>
-        <a href="#" class="btn-contact" onclick="return false;">Instagram</a>    
-        <a href="#" class="btn-contact" onclick="return false;">X</a>    
-        <a href="#" class="btn-contact" onclick="return false;">Youtube</a>    
-        <a href="#" class="btn-contact" onclick="return false;">Facebook</a>
+    <a href="#" class="btn-contact" onclick="return false;">Instagram</a>    
+    <a href="#" class="btn-contact" onclick="return false;">X</a>    
+    <a href="#" class="btn-contact" onclick="return false;">Youtube</a>    
+    <a href="#" class="btn-contact" onclick="return false;">Facebook</a>
 </div>
 EOT;
 
-$body .= $sTitre . $sInscription .$sTrailer . $sPlatforme . $sContact;
+$body.=$sTitre.$sInscription.$sTrailer.$sPlatforme.$sContact;
 
-creation_page("Accueil", $body, '<link rel="stylesheet" href="css/accueil.css">');
+creation_page("Accueil", $body, '<link rel="stylesheet" href="../css/accueil.css">');
 ?>

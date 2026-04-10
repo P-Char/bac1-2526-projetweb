@@ -1,8 +1,7 @@
-
 <?php
-
+require_once('../7_fichier_fonction/fonction.php');
 session_start();
-require_once('fonction.php');
+
 
 $id= $_POST['id'];
 
@@ -94,7 +93,7 @@ if(isset($_POST['quantite']))
 
 if(isset($_POST['payer']))
 {
-    header("Location: paiement.php");
+    header("Location: Paiement.php");
     exit;
 }
 

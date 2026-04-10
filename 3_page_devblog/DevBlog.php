@@ -1,5 +1,5 @@
 <?php
-require_once "fonction.php";
+require_once "../7_fichier_fonction/fonction.php";
 session_start();
 
 //debug();
@@ -15,25 +15,25 @@ $body = <<<EOT
 
     
     <div class="team-card">
-        <img src="images/Matt.jpeg" alt="Matt">
+        <img src="images_devblog/Matt.jpeg" alt="Matt">
         <p>Chef de projet</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images/Char.jpeg" alt="Char">
+        <img src="images_devblog/Char.jpeg" alt="Char">
         <p>Un gros</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images/Jason.jpeg" alt="Jason">
+        <img src="images_devblog/Jason.jpeg" alt="Jason">
         <p>Un super gros</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images/Adel.jpeg" alt="Adel">
+        <img src="images_devblog/Adel.jpeg" alt="Adel">
         <p>Arabe</p>
     </div>
 
@@ -42,6 +42,6 @@ $body = <<<EOT
 EOT;
 
 
-creation_page("DevBlog", $body, '<link rel="stylesheet" href="css/DevBlog.css">');
+creation_page("DevBlog", $body, '<link rel="stylesheet" href="../css/DevBlog.css">');
 
 ?>
