@@ -2,11 +2,21 @@
 require_once('../7_fichier_fonction/fonction.php');
 session_start();
 
-
 if(!isset($_SESSION['panier']))
 {
     $_SESSION['panier'] = [];
 }
+
+// Debug produit fantome
+// filtre qui verifie l'id des le debut
+foreach($_SESSION['panier'] as $i => $item)
+{
+    if(!isset($item['id']) || $item['id'] === "")
+    {
+        unset($_SESSION['panier'][$i]);
+    }
+}
+$_SESSION['panier'] = array_values($_SESSION['panier']);
 
 $body = "";
 
@@ -55,6 +65,7 @@ $total = 0;
 
 foreach ($_SESSION['panier'] as $index => $item)
 {
+
     $image = $item['image'] ?? "images_boutique/defaut.png";
     $qte = $item['quantite'] ?? 1;
 
@@ -72,6 +83,7 @@ foreach ($_SESSION['panier'] as $index => $item)
         $taille = "Taille: {$item['taille']}<br>";
     }
 
+    $message ="";
     $body .= <<<hola
     <div class="grille">
         <div class="produit">
@@ -95,7 +107,6 @@ foreach ($_SESSION['panier'] as $index => $item)
                         <option value="5" $sel5>5</option>
                     </select>
                     <button type="submit" name="update">Mettre a jour</button>
-                
                     <div class="supprimer-ligne">
                         <input type="checkbox" name="supprimer[]" value="$index" id="sup$index">
                         <label for="sup$index">Supprimer</label>
@@ -117,3 +128,4 @@ $body .= <<<hola
 hola;
 
 creation_page("Panier", $body,'<link rel="stylesheet" href="../css/panier.css">');
+?>

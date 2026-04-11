@@ -129,6 +129,17 @@ function perd_stock($dbh,$id)
 
     return $stmt->rowCount();
 }
+// demande la quantite d'un article selon son id
+function stock_prod($dbh, $id)
+{
+    $sQuery ='SELECT quantite FROM produits WHERE id=:id';
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id,PDO::PARAM_INT);
+    $stmt->execute();
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+     
+    return $row['quantite'];
+}
 
 // renvoie l'article dans la DB
 function rajouter_stock($dbh,$id)
@@ -162,6 +173,7 @@ function panier_vendu()
     }    
 }
 
+// check le role de la personne qui est connecté
 function role($dbh, $Login)
 {
     $sQuery = 'SELECT role FROM user WHERE Login=:Login';
@@ -174,6 +186,7 @@ function role($dbh, $Login)
     return $result ? $result['role'] : null; 
 }
 
+// supprimer un article selon son id (ADMIN)
 function delete_article($dbh, $id)
 {
     $sQuery = 'DELETE FROM `produits` WHERE id=:id';
