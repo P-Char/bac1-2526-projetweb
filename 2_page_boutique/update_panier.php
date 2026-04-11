@@ -1,5 +1,6 @@
 <?php
-require_once('../7_fichier_fonction/fonction.php');
+require_once "../7_fichier_fonction/fonction.php";
+require_once('../7_fichier_fonction/fonction_boutique.php');
 session_start();
 
 

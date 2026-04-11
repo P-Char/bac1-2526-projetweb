@@ -75,6 +75,17 @@ Projet réalisé par l'équipe 9 composée de:
 - gestion rôle page d'accueil
 
 ### Charles
+- Développement de la page boutique dynamique (contenu admin)
+- Gestion des rôles sur la boutique
+- Accès admin :
+  - ajout d’article (type, nom, description, image, prix, quantité)
+  - suppression d’article
+- Design CSS :
+  - boutique  
+  - détail  
+  - panier  
+  - paiement  
+- Utilisation et intégration des fonctions de fonction_boutique
 
 ### Jason
 
