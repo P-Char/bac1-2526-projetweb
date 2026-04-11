@@ -4,8 +4,6 @@ session_start();
 
 
 $body = <<<hola
-        
-        <title>Paiement</title>
         <header>
             <nav class="navboutique">
                 <a href="Boutique.php">
@@ -32,9 +30,10 @@ if(isset($_SESSION['username']))
         $mail = $_POST['mail'] ?? "";
         $adresse = $_POST['adresse'] ?? "";
         
-        if(!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
-            $message = '<div class="message">mail invalide</div>';    
-            exit;
+        if(!filter_var($mail, FILTER_VALIDATE_EMAIL)) 
+        {
+            $message = '<div class="message">mail invalide</div>';
+            
         }
 
         acheteur($dbh, $nom, $prenom, $mail, $adresse);
@@ -42,10 +41,9 @@ if(isset($_SESSION['username']))
         
         $message = <<< hola
             <div class="message">
-                Bravo, vos articles sont deja en route
+                Vos articles sont en route
             </div>
-
-            
+              
         hola;
     }
 
@@ -56,8 +54,8 @@ if(isset($_SESSION['username']))
         </a>
         <div class="grillepaie">
             <form method="POST" action="Paiement.php">
-                Nom :<input type="text" name="nom"><br>
-                Prenom :<input type="text" name="prenom"><br>
+                Nom :<input type="text" name="nom" required><br>
+                Prenom :<input type="text" name="prenom" required><br>
                 Mail : <input type="email" name="mail" required><br> 
                 Adresse : <input type="text" name="adresse" required><br>
                 <input type="submit" name="submit" value="Valider"> 
@@ -68,8 +66,8 @@ if(isset($_SESSION['username']))
 }
 else
 {
-    header("Location: Login.php");
+    header("Location: ../6_connexion/login.php");
     exit;
 }
 
-creation_page("Paiement", $body, '<link rel="stylesheet" href="../css/boutique.css">');
+creation_page("Paiement", $body, '<link rel="stylesheet" href="../css/paiement.css">');
