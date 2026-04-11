@@ -1,25 +1,85 @@
-# bac1-2526-projetweb-g9
+# MASKED - Projet Web 2025-2026
+Site web complet comprenant: une page d'accueil dynamique, une boutique, un système d'authentification,
+un devblog, un lore et une section speedrun.
 
-L'idée de notre projet Web serait de créer un site internet pour notre jeu vidéo du Projet DotNet.
-  - Nous voudrions faire des comptes utilisateurs (pour pourquoi pas ajouter une section speedrun au jeu)
-  - Faire une page dédié au Lore du jeu et une autre pour parler des phases de développement
-  - Nous voudrions également créer une boutique en ligne de vente de "goodies"
+Masked est un site web développé dans le cadre du cours de projet web donné par MAITRE Medol
+Il propose:
+- une page d'accueil entièrement éditable vie un panneau admin
+- une boutique dynamique avec gestion des stocks
+- un système de panier
+- un système d'authentification avec différents rôles
+- un devblog
+- une page lore
+- une page de speedrun avec upload de vidéos
 
-Nous allons nous séparer le travail:
+## Fonctionnalités
+- Edition du contenu de la page d'accueil via CKEditor 5
+- Gestion des produits (ajout, suppression, images, stock)
+- Panier fonctionnel
+- Système de rôle (admin / utilisateurs)
+- Navigation complète entre les pages
+- Design responsive
 
--Charles
-boutique.css
-Boutique.php
-ajout_item_boutique.php
-details.php
-panier.php
-Paiement.php
-update_panier.php
-fonction.php
-  -function ajouter_article($list, $dbh)
-  -function boutique($dbh)
-  -function prod_by_ID($dbh,$id)
-  -function perd_stock($dbh,$id)
-  -function rajouter_stock($dbh,$id)
-  -function acheteur($dbh,$nom,$prenom,$mail,$adresse)
-  -function panier_vendu()
+## Structure du projet
+/bac1-2526-projetweb-g9
+|-- 0_connection_db/
+|-- 1_page_accueil/
+|-- 2_page_boutique/
+|-- 3_page_devblog/
+|-- 4_page_lore/
+|-- 5_page_speedrun/
+|-- 6_connexion/
+|-- 7_fichier_fonction/
+|-- css
+|-- README.md
+
+## Installation
+1. Cloner le projet dans le dossier htdocs de XAMPP
+2. Importer le fichier projet_web.sql dans phpMyAdmin
+3. Modifier le fichier 0_connection_db/configuration.ini avec vos identifiants MySQL
+4. Lancer Apache + MySQL
+5. Accéder au site via: "http://localhost/bac1-2526-projetweb-g9/1_page_accueil/Accueil.php"
+
+## Technologies utilisée 
+- PHP
+- MySQL
+- HTML/CSS
+- CKEditor
+
+## Sécurité
+- Vérification des rôles (admin / utilisateurs)
+- Protection des pages admin
+- Validation des uploads d'images et Vidéos
+- Requêtes SQL préparée
+
+## Auteurs
+Projet réalisé par l'équipe 9 composée de:
+- SMIDTS Matthias
+- PEREIRA CORTES Charles
+- DANG Jason
+- EL SIN Adel
+- GUEDOUAR Victor
+
+##Répartition du travail
+
+### Matthias
+- Développement de la page d'accueil dynamique (CKEditor, contenu admin)
+- Intégration du Trailer Video
+- Design Css page:
+	- accueil
+	- admin_accueil
+	- connection
+	- nav_bar
+- Création de Template générale des pages (function creation_page())
+- gestion de l'authentification
+- gestion rôle page d'accueil
+
+### Charles
+
+### Jason
+
+### Adel
+
+### Victor
+
+Projet académique - non destiné à un usage commercial.
