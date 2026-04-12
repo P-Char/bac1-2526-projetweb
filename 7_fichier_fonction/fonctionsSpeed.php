@@ -1,101 +1,193 @@
 <?php
-// fonctionsSpeed.php
 
 /**
- * Génère le formulaire d'upload
+ * =========================
+ * FORMULAIRE UPLOAD
+ * =========================
  */
 function formSpeedrun($_page) {
     return <<<EOT
-    <div style="background:#eee; padding:20px; border-radius:10px; margin-bottom:30px; border: 1px solid #ccc; color: #333;">
-        <h3 style="margin-top:0;">Partager un nouveau SpeedRun</h3>
+    <div class="form-container">
+        <h3>Partager un nouveau SpeedRun</h3>
+
         <form method="POST" action="{$_page}" enctype="multipart/form-data">
-            <label style="font-weight:bold;">Titre de la vidéo :</label><br>
-            <input type="text" name="titre" placeholder="Ex: Record Monde Niveau 1" required style="width:100%; margin-bottom:15px; padding:8px; border-radius:4px; border:1px solid #ccc;"><br>
             
-            <label style="font-weight:bold;">Fichier Vidéo (Format MP4/WebM - Max 500Mo) :</label><br>
-            <input type="file" name="video" accept="video/*" required style="margin-bottom:15px;"><br>
+            <label>Titre de la vidéo :</label><br>
+            <input type="text" name="titre" required><br>
+            
+            <label>Fichier Vidéo :</label><br>
+            <input type="file" name="video" accept="video/*" required><br>
             
             <input type="hidden" name="actionPOST" value="envoyerSpeedrun">
-            <input type="submit" value="🚀 Publier mon record" style="padding:10px 20px; cursor:pointer; background:#28a745; color:white; border:none; border-radius:5px; font-weight:bold;">
+
+            <button type="submit">Publier</button>
         </form>
     </div>
 EOT;
 }
 
+
 /**
- * Gère l'upload physique et l'écriture dans le fichier texte
+ * =========================
+ * UPLOAD VIDEO
+ * =========================
  */
 function uploadSpeedrun($_file, $_titre) {
-    $retour = array('state' => true, 'message' => '');
-    $dossier = 'vidéos speedrun/'; 
 
-    // 1. Vérification de la taille (500 Mo)
-    $taille_max = 500 * 1024 * 1024; 
+    $retour = ['state' => true, 'message' => ''];
+    $dossier = 'vidéos speedrun/';
+
+    $taille_max = 100 * 1024 * 1024; // 100 MO
+
+    // Vérifie taille
     if ($_file['size'] > $taille_max) {
-        $retour['state'] = false;
-        $retour['message'] = '<div style="color:red; font-weight:bold; padding:10px; border:1px solid red;">❌ Erreur : Le fichier est trop lourd (Maximum 500 Mo).</div>';
-        return $retour;
+        return [
+            'state' => false,
+            'message' => '<div class="message">Fichier trop lourd</div>'
+        ];
     }
 
-    // 2. Création du dossier si inexistant
+    // Création dossier
     if (!is_dir($dossier)) {
         mkdir($dossier, 0777, true);
     }
 
-    // 3. Nettoyage du nom de fichier
+    // Nettoyage nom fichier
     $nomOriginal = basename($_file['name']);
-    $extension = strtolower(strrchr($nomOriginal, '.'));
     $nomNettoye = preg_replace('/([^.a-z0-9]+)/i', '-', $nomOriginal);
     $nomFinal = uniqid() . '-' . $nomNettoye;
 
-    // 4. Déplacement du fichier
+    // Upload
     if(move_uploaded_file($_file['tmp_name'], $dossier . $nomFinal)) {
-        // Enregistrement de l'index dans le fichier texte
+
         $handle = fopen($dossier . 'liste_videos.txt', 'a');
-        fputcsv($handle, array($_titre, $nomFinal), '|');
+        fputcsv($handle, [$_titre, $nomFinal], '|');
         fclose($handle);
-        $retour['message'] = '<div style="color:green; font-weight:bold; padding:10px; border:1px solid green;">✅ Vidéo enregistrée avec succès !</div>';
-    header("Location: " . $_SERVER['PHP_SELF']);
-    exit;
-    } else {
-        $retour['state'] = false;
-        $retour['message'] = '<div style="color:red; font-weight:bold; padding:10px; border:1px solid red;">❌ Erreur technique lors du transfert.</div>';
+
+        header("Location: " . $_SERVER['PHP_SELF']);
+        exit;
     }
-    return $retour;
+
+    return [
+        'state' => false,
+        'message' => '<div class="message">Erreur upload</div>'
+    ];
 }
 
+
+
 /**
- * Affiche la liste des vidéos selon le fichier source
+ * =========================
+ * AFFICHAGE DES VIDEOS
+ * =========================
  */
-function genererListeVideos($nomFichier, $titreSection, $couleurTitre = "#333") {
+function genererListeVideos($nomFichier, $titreSection, $estAdmin = false, $estBest = false) {
+
     $dossier = 'vidéos speedrun/';
     $fichierPath = $dossier . $nomFichier;
-    
-    $html = "<h2 style='color:{$couleurTitre}; border-bottom: 2px solid {$couleurTitre}; padding-bottom:10px; margin-top:40px;'>{$titreSection}</h2>";
-    $html .= "<div style='display:flex; flex-wrap:wrap; gap:20px;'>";
+
+    $html = "<h2>{$titreSection}</h2>";
+    $html .= "<div class='videos'>";
 
     if(!file_exists($fichierPath) || filesize($fichierPath) == 0) {
-        $html .= "<p style='font-style:italic; color:#777;'>Aucune vidéo disponible pour le moment.</p>";
+        $html .= "<p>Aucune vidéo disponible.</p>";
     } else {
+
         $handle = fopen($fichierPath, 'r');
+
         while (($data = fgetcsv($handle, 1000, '|')) !== FALSE) {
+
             if(count($data) < 2) continue;
+
             $titre = htmlspecialchars($data[0]);
             $nomFichierVid = $data[1];
             $chemin = $dossier . $nomFichierVid;
 
-            $html .= <<<EOT
-            <div style="border:1px solid #ddd; padding:15px; border-radius:8px; background: #fff; width:320px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                <strong style="display:block; margin-bottom:10px; font-size:1.1em; height: 1.2em; overflow: hidden;">{$titre}</strong>
-                <video width="100%" controls style="border-radius:4px; background:#000;">
-                    <source src="{$chemin}">
-                    Désolé, votre navigateur ne supporte pas la vidéo.
+            $ligne = $data[0] . "|" . $data[1];
+
+            $html .= "<div class='video-card'>";
+            $html .= "<strong>{$titre}</strong>";
+
+            $html .= "
+                <video controls>
+                    <source src='{$chemin}'>
                 </video>
-            </div>
-EOT;
+            ";
+
+            // =========================
+            // BOUTONS ADMIN
+            // =========================
+            if ($estAdmin) {
+
+                $html .= "<form method='POST'>";
+                $html .= "<input type='hidden' name='ligne_video' value=\"{$ligne}\">";
+
+                if (!$estBest) {
+                    $html .= "<button name='actionPOST' value='promouvoir'>Mettre en meilleur temps</button>";
+                }
+
+                if ($estBest) {
+                    $html .= "<button name='actionPOST' value='retirer'>Retirer</button>";
+                }
+
+                $html .= "</form>";
+            }
+
+            $html .= "</div>";
         }
+
         fclose($handle);
     }
+
     $html .= "</div>";
+
     return $html;
+}
+
+
+/**
+ * Ajouter une vidéo dans les meilleurs temps
+ */
+function ajouterMeilleurTemps($ligneVideo) {
+
+    $source = 'vidéos speedrun/liste_videos.txt';
+    $destination = 'vidéos speedrun/meilleurs_temps.txt';
+
+    if (!file_exists($source)) {
+        return "Erreur : fichier source introuvable.";
+    }
+
+    // Ajouter la ligne dans meilleurs temps
+    file_put_contents($destination, $ligneVideo . PHP_EOL, FILE_APPEND);
+
+    return "Vidéo ajoutée aux meilleurs temps.";
+}
+
+
+
+
+/**
+ * Retirer une vidéo des meilleurs temps
+ */
+function retirerMeilleurTemps($ligneVideo) {
+
+    $fichier = 'vidéos speedrun/meilleurs_temps.txt';
+
+    // Si fichier inexistant
+    if (!file_exists($fichier)) {
+        return "Fichier des meilleurs temps introuvable.";
+    }
+
+    // Lire toutes les lignes
+    $lignes = file($fichier, FILE_IGNORE_NEW_LINES);
+
+    // Supprimer la ligne correspondante
+    $lignes = array_filter($lignes, function($ligne) use ($ligneVideo) {
+        return $ligne !== $ligneVideo;
+    });
+
+    // Réécrire le fichier sans la vidéo supprimée
+    file_put_contents($fichier, implode(PHP_EOL, $lignes));
+
+    return "Vidéo retirée des meilleurs temps.";
 }

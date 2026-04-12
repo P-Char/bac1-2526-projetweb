@@ -1,65 +1,117 @@
-/* Thème sombre gaming */
+/* =========================
+   THEME GAMING VIOLET / NEON
+   ========================= */
 
 body {
-    background-color: #0f172a;
-    color: #e2e8f0;
+    background: radial-gradient(circle at top, #3b0a45, #14051f);
+    color: #f1eaff;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
+/* TITRES */
 h1 {
-    color: #38bdf8;
+    color: #ff7ac6;
     margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 122, 198, 0.6);
 }
 
+h2 {
+    color: #ff9de2;
+    margin-top: 40px;
+}
+
+/* FORMULAIRE */
 form {
-    background-color: #1e293b;
+    background: rgba(30, 10, 40, 0.8);
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 15px;
     display: inline-block;
     margin-bottom: 30px;
+    border: 1px solid rgba(255, 122, 198, 0.3);
+    box-shadow: 0 0 15px rgba(255, 122, 198, 0.2);
 }
 
-input, button {
+/* INPUTS */
+input {
     margin: 10px;
-    padding: 8px;
-    border-radius: 5px;
+    padding: 10px;
+    border-radius: 8px;
     border: none;
+    background: #2a0d35;
+    color: white;
 }
 
+/* BOUTONS */
 button {
-    background-color: #38bdf8;
-    color: #0f172a;
+    margin: 10px;
+    padding: 10px 18px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #ff7ac6, #ff4db8);
+    color: #2b0a2f;
     font-weight: bold;
     cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 122, 198, 0.6);
+    transition: 0.3s;
 }
 
 button:hover {
-    background-color: #0ea5e9;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 122, 198, 1);
 }
 
+/* MESSAGE */
 .message {
     margin-bottom: 20px;
-    padding: 10px;
-    background-color: #1e293b;
-    border-left: 5px solid #38bdf8;
+    padding: 12px;
+    background: rgba(30, 10, 40, 0.9);
+    border-left: 5px solid #ff7ac6;
+    border-radius: 8px;
 }
 
+/* LISTE VIDEOS */
 .videos {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    gap: 25px;
 }
 
+/* CARTE VIDEO */
 .video-card {
-    background-color: #1e293b;
+    background: linear-gradient(145deg, #2a0d35, #1a0625);
     padding: 15px;
-    border-radius: 10px;
+    border-radius: 15px;
     width: 300px;
+    text-align: left;
+
+    border: 1px solid rgba(255, 122, 198, 0.2);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.6),
+        0 0 15px rgba(255, 122, 198, 0.15);
+
+    transition: 0.3s;
 }
 
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(255, 122, 198, 0.4);
+}
+
+/* TITRE VIDEO */
+.video-card strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #ffd6f5;
+}
+
+/* VIDEO */
 video {
     width: 100%;
-    border-radius: 8px;
+    border-radius: 10px;
+    background: black;
 }
