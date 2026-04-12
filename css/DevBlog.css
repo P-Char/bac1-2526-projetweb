@@ -3,12 +3,12 @@
    ========================================================= */
 
 body {
-    font-family: Arial, sans-serif; /* Police simple et lisible */
-    background-color: #0f172a; /* Fond sombre moderne */
-    color: white; /* Texte en blanc */
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f9859e, #a4468e); /* Dégradé stylé */
+    color: white;
     margin: 0;
     padding: 0;
-    text-align: center; /* Centre les titres */
+    text-align: center;
 }
 
 /* =========================================================
@@ -17,66 +17,80 @@ body {
 
 h1 {
     margin-top: 30px;
-    font-size: 3em; /* Gros titre principal */
+    font-size: 3em;
 }
 
 h2 {
-    color: #94a3b8; /* Couleur secondaire */
+    color: rgba(255, 255, 255, 0.8); /* Plus lisible que rose */
     margin-bottom: 40px;
 }
 
 /* =========================================================
-   CONTENEUR DE LA TEAM (GRID RESPONSIVE)
+   CONTENEUR GRID
    ========================================================= */
 
 .team-container {
     display: grid;
-
-    /* Crée des colonnes adaptatives */
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-
-    gap: 30px; /* Espace entre les cartes */
+    gap: 30px;
     padding: 0 50px 50px;
 }
 
 /* =========================================================
-   CARTE MEMBRE
+   CARTES
    ========================================================= */
 
 .team-card {
-    background: #1e293b; /* Couleur carte */
-    border-radius: 15px; /* Coins arrondis */
+    background: rgba(255, 255, 255, 0.08); /* effet glass léger */
+    border-radius: 15px;
     padding: 20px;
+    backdrop-filter: blur(10px); /* effet moderne */
 
-    /* Animation fluide */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Effet au survol */
 .team-card:hover {
-    transform: translateY(-10px); /* La carte monte */
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 /* =========================================================
-   IMAGE MEMBRE
+   IMAGE
    ========================================================= */
 
 .team-card img {
     width: 120px;
     height: 120px;
-
-    border-radius: 50%; /* Image ronde */
-    object-fit: cover; /* Evite la déformation */
-
+    border-radius: 50%;
+    object-fit: cover;
     margin-bottom: 15px;
 }
 
 /* =========================================================
-   TEXTE MEMBRE
+   TEXTE
    ========================================================= */
 
 .team-card p {
     font-size: 1.1em;
-    color: #cbd5f5;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================================
+   BOUTONS (IMPORTANT)
+   ========================================================= */
+
+button, .btn {
+    background-color: #4a90e2;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background-color: #357abd;
+    transform: scale(1.05);
 }

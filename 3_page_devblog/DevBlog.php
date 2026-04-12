@@ -15,26 +15,31 @@ $body = <<<EOT
 
     
     <div class="team-card">
-        <img src="images_devblog/Matt.jpeg" alt="Matt">
-        <p>Chef de projet</p>
+        <img src="images_devblog/Matthias.png" alt="Matthias">
+        <p>C'est bibi</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images_devblog/Char.jpeg" alt="Char">
-        <p>Un gros</p>
+        <img src="images_devblog/Sexy_Charles.JPG" alt="Sexy_Charles">
+        <p>Wow</p>
     </div>
 
     
     <div class="team-card">
         <img src="images_devblog/Jason.jpeg" alt="Jason">
-        <p>Un super gros</p>
+        <p>Mashallah</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images_devblog/Adel.jpeg" alt="Adel">
+        <img src="images_devblog/Arabe.JPG" alt="Arabe">
         <p>Arabe</p>
+    </div>
+
+    <div class="team-card">
+        <img src="images_devblog/Victor.jpg" alt="Victor">
+        <p>Mr TD</p>
     </div>
 
 </div>
