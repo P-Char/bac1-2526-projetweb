@@ -3,7 +3,6 @@ require_once "../7_fichier_fonction/fonction.php";
 require_once('../7_fichier_fonction/fonction_boutique.php');
 session_start();
 
-
 $body = <<<hola
         <header>
             <nav class="navboutique">
@@ -19,7 +18,9 @@ $body = <<<hola
         </header>
 hola;
 
-
+///////////////////////////
+// VERIFICATION DE LOGIN //
+///////////////////////////
 
 $message="";
 if(isset($_SESSION['username']))

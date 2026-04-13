@@ -76,44 +76,38 @@ if(isset($_POST['vider']))
     exit;
 }
 
-
-
-
 // QUANTITE MEME ARTICLE
 if(isset($_POST['quantite']))
 {
     foreach ($_POST['quantite'] as $index => $qte) 
     {
-        if (!isset($_SESSION['panier'][$index])) continue; 
-        
+        if (!isset($_SESSION['panier'][$index])) continue; // sort et passe au prochain prod
             
         $panierQte = $_SESSION['panier'][$index]['quantite'];
         $idProd = $_SESSION['panier'][$index]['id'];
 
-            // Si augmente quantité article
+        // Si augmente quantité article
         if ($qte > $panierQte)
         {
             $difference = $qte - $panierQte; 
 
-            $stock = stock_prod($dbh, $idProd);
-
-            if($stock < $difference)
-            {
-                $_SESSION['panier'][$index]['quantite'] = $panierQte;
-                continue;
-            }
-            else
-            {
+            // $stock = stock_prod($dbh, $idProd);
+ 
+            // if($stock < $difference) // si le stock est inferi
+            // {
+            //     $_SESSION['panier'][$index]['quantite'] = $panierQte;
+            // }
+            // else
+            // {
                // retire du stock
-                for( $i = 0; $i < $difference; $i++)
-                {
-                    perd_stock($dbh, $idProd);
-                } 
-            }
-            
+            for( $i = 0; $i < $difference; $i++)
+            {
+                perd_stock($dbh, $idProd);
+            } 
+            // }
         }
             
-         // si diminue la quantité article
+        // si diminue la quantité article
         if ($qte < $panierQte)
         {
             $difference = $panierQte - $qte;
@@ -124,7 +118,6 @@ if(isset($_POST['quantite']))
             } 
         }
         $_SESSION['panier'][$index]['quantite'] = $qte;
-        
     }
     $_SESSION['panier'] = array_values($_SESSION['panier']);
 }

@@ -35,7 +35,6 @@ function prod_by_ID($dbh,$id)
     $stmt->execute();
 
     return $stmt->fetch(PDO::FETCH_ASSOC);
-
 }
 
 // retire l'article de la DB
@@ -48,6 +47,7 @@ function perd_stock($dbh,$id)
 
     return $stmt->rowCount();
 }
+
 // demande la quantite d'un article selon son id
 function stock_prod($dbh, $id)
 {

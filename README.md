@@ -35,10 +35,10 @@ Il propose:
 
 ## Installation
 1. Cloner le projet dans le dossier htdocs de XAMPP
-2. Importer le fichier projet_web.sql dans phpMyAdmin
-3. Modifier le fichier 0_connection_db/configuration.ini avec vos identifiants MySQL
-4. Lancer Apache + MySQL
-5. Accéder au site via: "http://localhost/bac1-2526-projetweb-g9/1_page_accueil/Accueil.php"
+2. Lancer Apache + MySQL
+3. Ouvrir http://localhost/phpmyadmin/
+3. Copier le ficher 0_connection_db/projet_web.sql dans la partie SQL de localhost/phpMyAdmin
+4. Accéder au site via: "http://localhost/bac1-2526-projetweb-g9/1_page_accueil/Accueil.php"
 
 ## Technologies utilisée 
 - PHP

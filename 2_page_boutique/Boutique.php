@@ -30,6 +30,9 @@ $supprimer .= '</select>';
 
 $Login = $_SESSION['username'] ?? null;
 
+////////////////////////
+///     ADMIN       ///
+//////////////////////
 if(role($dbh,$Login) == 2)
 { 
     $body .= <<< hola
@@ -65,7 +68,7 @@ if(role($dbh,$Login) == 2)
             echo "Erreur upload image";
             exit;
         }
-     
+
         $type = $_POST['type'];
         $nom = $_POST['nom'];
         $description = $_POST['description'];
@@ -102,7 +105,22 @@ if(role($dbh,$Login) == 2)
     }
 }
 
+if (isset($_POST['supprimer_art']) && !empty($_POST['supprimer']))
+{
+    //delete_article($dbh, $_POST['supprimer']);
+    foreach ($_POST['supprimer'] as $id)
+    {
+        delete_article($dbh, $id);
+    }
+    header("Location: " . $_SERVER['PHP_SELF']);
+    exit;
+}
 
+
+
+////////////////////////////
+//  AFFICHAGE PRODUITS  ////
+///////////////////////////
 $body .= <<< hola
         <section class="sgrille">
                 <div class="grille">  
@@ -161,15 +179,15 @@ foreach ($produits as $p)
     hola;
 
     
-if (isset($_POST['supprimer_art']) && !empty($_POST['supprimer']))
-{
-    //delete_article($dbh, $_POST['supprimer']);
-    foreach ($_POST['supprimer'] as $id)
-    {
-        delete_article($dbh, $id);
-    }
-    header("Location: " . $_SERVER['PHP_SELF']);
-    exit;
-}
+// if (isset($_POST['supprimer_art']) && !empty($_POST['supprimer']))
+// {
+//     //delete_article($dbh, $_POST['supprimer']);
+//     foreach ($_POST['supprimer'] as $id)
+//     {
+//         delete_article($dbh, $id);
+//     }
+//     header("Location: " . $_SERVER['PHP_SELF']);
+//     exit;
+// }
 
 creation_page('Boutique', $body, '<link rel="stylesheet" href="../css/boutique.css">');

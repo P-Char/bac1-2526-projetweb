@@ -56,35 +56,42 @@ $body .= <<<EOT
 <a href="Boutique.php">
     <button type="submit">Continuer à acheter</button>
 </a>
-        
+
 <form action="update_panier.php" method="POST">
     <button type="submit" name="vider">Vider le panier</button>
-        
+
 EOT;
 
 $total = 0;
 
 foreach ($_SESSION['panier'] as $index => $item)
 {
-
     $image = $item['image'] ?? "images_boutique/defaut.png";
     $qte = $item['quantite'] ?? 1;
 
     $total += $item['prix'] * $qte;
 
-    $sel1 = ($qte == 1) ? "selected" : "";
-    $sel2 = ($qte == 2) ? "selected" : "";
-    $sel3 = ($qte == 3) ? "selected" : "";
-    $sel4 = ($qte == 4) ? "selected" : "";
-    $sel5 = ($qte == 5) ? "selected" : "";
-
+    // $sel1 = ($qte == 1) ? "selected" : "";
+    // $sel2 = ($qte == 2) ? "selected" : "";
+    // $sel3 = ($qte == 3) ? "selected" : "";
+    // $sel4 = ($qte == 4) ? "selected" : "";
+    // $sel5 = ($qte == 5) ? "selected" : "";
 
     $taille = "";
     if ($item['type'] == 'vetement'){
         $taille = "Taille: {$item['taille']}<br>";
     }
 
-    $message ="";
+    $stock = stock_prod($dbh, $item['id']);
+    $maxProd = $stock + $qte; 
+    
+    $option = "";
+    for ($i = 1; $i <= $maxProd; $i++) // boucle pour changer la quantité des prods depuis le panier
+    {
+        $selected = ($qte == $i) ? "selected" : "";
+        $option .= "<option value ='$i' $selected>$i</option>";
+    }
+    
     $body .= <<<hola
     <div class="grille">
         <div class="produit">
@@ -101,12 +108,9 @@ foreach ($_SESSION['panier'] as $index => $item)
                 Prix: {$item['prix']} €<br><br>
                     Quantité actuelle: {$item['quantite']}<br>
                     <select name="quantite[$index]">
-                        <option value="1" $sel1>1</option>
-                        <option value="2" $sel2>2</option>
-                        <option value="3" $sel3>3</option>
-                        <option value="4" $sel4>4</option>
-                        <option value="5" $sel5>5</option>
+                        {$option}
                     </select>
+
                     <button type="submit" name="update">Mettre a jour</button>
                     <div class="supprimer-ligne">
                         <input type="checkbox" name="supprimer[]" value="$index" id="sup$index">
