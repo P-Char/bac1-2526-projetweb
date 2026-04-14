@@ -1,35 +1,76 @@
 /* =========================
    THEME GAMING VIOLET / NEON
+   (SANS MODIFIER LE HTML)
    ========================= */
 
 body {
-    background: radial-gradient(circle at top, #3b0a45, #14051f);
-    color: #f1eaff;
+    background: radial-gradient(circle at top, #e468b3, #14051f);
+    color: #ffffff;
     font-family: Arial, sans-serif;
-    text-align: center;
+    margin: 0;
+    padding: 0;
 }
 
 /* TITRES */
 h1 {
-    color: #ff7ac6;
-    margin-bottom: 20px;
-    text-shadow: 0 0 10px rgba(255, 122, 198, 0.6);
+    text-align: center;
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(255, 122, 198, 0.8);
 }
 
 h2 {
-    color: #ff9de2;
+    text-align: center;
     margin-top: 40px;
+}
+
+/* TEXTE (corrige ton problème ici) */
+p {
+    text-align: center;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(255, 122, 198, 0.15);
+    color: white;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255, 122, 198, 0.4);
+    box-shadow: 0 0 10px rgba(255, 122, 198, 0.7);
+}
+
+/* MESSAGE (bannière) */
+.message {
+    margin: 20px auto;
+    padding: 15px;
+    background: linear-gradient(145deg, #2a0d35, #1a0625);
+    border-radius: 12px;
+    width: 60%;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 122, 198, 0.3);
 }
 
 /* FORMULAIRE */
 form {
-    background: rgba(30, 10, 40, 0.8);
+    background: linear-gradient(145deg, #2a0d35, #1a0625);
     padding: 20px;
     border-radius: 15px;
-    display: inline-block;
-    margin-bottom: 30px;
-    border: 1px solid rgba(255, 122, 198, 0.3);
-    box-shadow: 0 0 15px rgba(255, 122, 198, 0.2);
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    border: 1px solid rgba(255, 122, 198, 0.2);
+    box-shadow: 0 0 20px rgba(255, 122, 198, 0.2);
 }
 
 /* INPUTS */
@@ -45,73 +86,69 @@ input {
 /* BOUTONS */
 button {
     margin: 10px;
-    padding: 10px 18px;
-    border-radius: 25px;
+    padding: 10px 20px;
+    border-radius: 20px;
     border: none;
     background: linear-gradient(135deg, #ff7ac6, #ff4db8);
     color: #2b0a2f;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 0 10px rgba(255, 122, 198, 0.6);
+    box-shadow: 0 0 12px rgba(255, 122, 198, 0.7);
     transition: 0.3s;
 }
 
 button:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(255, 122, 198, 1);
+    box-shadow: 0 0 25px rgba(255, 122, 198, 1);
 }
 
-/* MESSAGE */
-.message {
-    margin-bottom: 20px;
-    padding: 12px;
-    background: rgba(30, 10, 40, 0.9);
-    border-left: 5px solid #ff7ac6;
-    border-radius: 8px;
-}
-
-/* LISTE VIDEOS */
+/* GRID VIDEOS */
 .videos {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 25px;
+    gap: 30px;
+    padding: 30px;
 }
 
-/* CARTE VIDEO */
+/* CARTE VIDEO (STYLE BOUTIQUE) */
 .video-card {
     background: linear-gradient(145deg, #2a0d35, #1a0625);
     padding: 15px;
-    border-radius: 15px;
-    width: 300px;
-    text-align: left;
-
-    border: 1px solid rgba(255, 122, 198, 0.2);
-
-    box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.6),
-        0 0 15px rgba(255, 122, 198, 0.15);
-
+    border-radius: 20px;
+    width: 280px;
+    box-shadow: 
+        0 0 15px rgba(255, 122, 198, 0.2),
+        inset 0 0 10px rgba(255, 122, 198, 0.1);
     transition: 0.3s;
 }
 
 .video-card:hover {
-    transform: translateY(-5px);
-    box-shadow:
-        0 15px 30px rgba(0, 0, 0, 0.8),
-        0 0 25px rgba(255, 122, 198, 0.4);
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 
+        0 0 25px rgba(255, 122, 198, 0.6),
+        inset 0 0 15px rgba(255, 122, 198, 0.2);
 }
 
-/* TITRE VIDEO */
-.video-card strong {
-    display: block;
-    margin-bottom: 10px;
-    color: #ffd6f5;
-}
-
-/* VIDEO */
-video {
+/* IMAGE / VIDEO */
+.video-card img,
+.video-card video {
     width: 100%;
-    border-radius: 10px;
-    background: black;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* TITRE DANS CARTE */
+.video-card h3 {
+    margin: 10px 0;
+}
+
+/* TEXTE GENERAL */
+a, label {
+    color: #ffffff;
+}
+
+/* BOUTON DANS CARTE */
+.video-card button {
+    width: 100%;
 }
