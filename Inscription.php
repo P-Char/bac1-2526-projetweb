@@ -1,6 +1,6 @@
 <?php
 require_once('connectdb.php');
-if(isset($_POST['login']) && isset($_POST['Pwd']))
+if(!empty($_POST['login']) && !empty($_POST['Pwd']))
 {
     //Récupération des données du formulaire + insertion dans la base de données
     $login=$_POST['login'];
@@ -36,7 +36,7 @@ if(isset($_POST['login']) && isset($_POST['Pwd']))
     $message = "";
     $messageType = "";
 
-    if($CptDoublon === 0 && $pwd == $pwd2)
+    if($CptDoublon == 0 && $pwd == $pwd2)
     {
         $stmt0->execute();
         $message = "Inscription réussie";
