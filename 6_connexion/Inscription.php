@@ -1,6 +1,11 @@
 <?php
+<<<<<<< HEAD:Inscription.php
 require_once('connectdb.php');
 if(!empty($_POST['login']) && !empty($_POST['Pwd']))
+=======
+require_once "../0_connection_db/connectdb.php";
+if(isset($_POST['login']) && isset($_POST['Pwd']))
+>>>>>>> 3f9a7da4430165a8d1997b80ee436b406abe6cdf:6_connexion/Inscription.php
 {
     //Récupération des données du formulaire + insertion dans la base de données
     $login=$_POST['login'];

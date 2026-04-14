@@ -1,60 +1,7 @@
 <?php
-require_once('connectdb.php');
-function creation_page($title, $bodyContent, $lien_css) {
-    
-    $debut_html = <<<EOT
-    <!doctype html>
-    <html>
-        <head>
-            <title>$title</title>
-            <link rel="stylesheet" href="css/nav_bar.css">
-            {$lien_css}
-        </head>
-        <body>
-    EOT;
+require_once "../0_connection_db/connectdb.php";
 
-    $formulaire_navigation = <<<EOT
-    <nav class="navbar">
-        <div class="nav-left">
-            <a href="Accueil.php" class="logo">Masked</a>
-        </div>
-
-        <div class="nav-right">
-            <a href="Boutique.php" class="btn">Boutique</a>
-            <a href="DevBlog.php" class="btn">Devblog</a>
-            <a href="Lore.php" class="btn">Lore</a>
-            <a href="SpeedRun.php" class="btn">SpeedRun</a>
-            <!--- Aller vers la page login -->
-            <a href="Login.php" class="btn">Connection</a>
-            <!--- Déconnection explicite --->
-            <a href="Accueil.php?logout=1" class="logout">Se déconnecter</a>
-        </div>
-    </nav> 
-    EOT;
-
-    $fin_html = <<<EOT
-        </body>
-    </html>
-    EOT;
-
-    echo $debut_html.$formulaire_navigation.$bodyContent.$fin_html;
-
-}
-function debug(){
-    echo 'GET';
-    var_dump($_GET);
-
-    echo '<br>POST';
-    var_dump($_POST);
-
-    if(isset($_SESSION['username']))
-    {
-        echo '<br>SESSION';
-        var_dump($_SESSION);
-    }
- }
-
- // ajouter des articles dans la DB
+// ajouter des articles dans la DB
 function ajouter_article($dbh, $type, $nom, $description, $prix, $image, $quantite)
 {
     $sQuery = "INSERT INTO produits (type, nom, description, prix, image, quantite) VALUES (:type, :nom, :description, :prix, :image, :quantite)";
@@ -88,7 +35,6 @@ function prod_by_ID($dbh,$id)
     $stmt->execute();
 
     return $stmt->fetch(PDO::FETCH_ASSOC);
-
 }
 
 // retire l'article de la DB
@@ -100,6 +46,18 @@ function perd_stock($dbh,$id)
     $stmt->execute();
 
     return $stmt->rowCount();
+}
+
+// demande la quantite d'un article selon son id
+function stock_prod($dbh, $id)
+{
+    $sQuery ='SELECT quantite FROM produits WHERE id=:id';
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id,PDO::PARAM_INT);
+    $stmt->execute();
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+     
+    return $row['quantite'];
 }
 
 // renvoie l'article dans la DB
@@ -134,6 +92,7 @@ function panier_vendu()
     }    
 }
 
+// check le role de la personne qui est connecté
 function role($dbh, $Login)
 {
     $sQuery = 'SELECT role FROM user WHERE Login=:Login';
@@ -146,6 +105,7 @@ function role($dbh, $Login)
     return $result ? $result['role'] : null; 
 }
 
+// supprimer un article selon son id (ADMIN)
 function delete_article($dbh, $id)
 {
     $sQuery = 'DELETE FROM `produits` WHERE id=:id';
@@ -153,12 +113,3 @@ function delete_article($dbh, $id)
     $stmt->bindParam(':id',$id,PDO::PARAM_INT);
     $stmt->execute();
 }
-
-
-
-
-
-
-
-?>
-

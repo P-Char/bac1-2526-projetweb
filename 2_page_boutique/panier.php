@@ -1,11 +1,23 @@
 <?php
+require_once "../7_fichier_fonction/fonction.php";
+require_once('../7_fichier_fonction/fonction_boutique.php');
 session_start();
-require_once("fonction.php");
 
 if(!isset($_SESSION['panier']))
 {
     $_SESSION['panier'] = [];
 }
+
+// Debug produit fantome
+// filtre qui verifie l'id des le debut
+foreach($_SESSION['panier'] as $i => $item)
+{
+    if(!isset($item['id']) || $item['id'] === "")
+    {
+        unset($_SESSION['panier'][$i]);
+    }
+}
+$_SESSION['panier'] = array_values($_SESSION['panier']);
 
 $body = "";
 
@@ -21,7 +33,7 @@ if (empty($_SESSION['panier']))
         </div>
     hola;
 
-    creation_page("Panier", $body,'<link rel="stylesheet" href="css/panier.css">');
+    creation_page("Panier", $body,'<link rel="stylesheet" href="../css/panier.css">');
     exit;
 }
 
@@ -33,7 +45,7 @@ $body .= <<<hola
                 </a>
                 <div class="panier">
                     <a href="panier.php">
-                        <img src="images/panier.png" alt="" width="90%">
+                        <img src="images_boutique/panier.png" alt="" width="90%">
                     </a>
                 </div>
             </nav>
@@ -44,33 +56,42 @@ $body .= <<<EOT
 <a href="Boutique.php">
     <button type="submit">Continuer à acheter</button>
 </a>
-        
+
 <form action="update_panier.php" method="POST">
     <button type="submit" name="vider">Vider le panier</button>
-        
+
 EOT;
 
 $total = 0;
 
 foreach ($_SESSION['panier'] as $index => $item)
 {
-    $image = $item['image'] ?? "images/defaut.png";
+    $image = $item['image'] ?? "images_boutique/defaut.png";
     $qte = $item['quantite'] ?? 1;
 
     $total += $item['prix'] * $qte;
 
-    $sel1 = ($qte == 1) ? "selected" : "";
-    $sel2 = ($qte == 2) ? "selected" : "";
-    $sel3 = ($qte == 3) ? "selected" : "";
-    $sel4 = ($qte == 4) ? "selected" : "";
-    $sel5 = ($qte == 5) ? "selected" : "";
-
+    // $sel1 = ($qte == 1) ? "selected" : "";
+    // $sel2 = ($qte == 2) ? "selected" : "";
+    // $sel3 = ($qte == 3) ? "selected" : "";
+    // $sel4 = ($qte == 4) ? "selected" : "";
+    // $sel5 = ($qte == 5) ? "selected" : "";
 
     $taille = "";
     if ($item['type'] == 'vetement'){
         $taille = "Taille: {$item['taille']}<br>";
     }
 
+    $stock = stock_prod($dbh, $item['id']);
+    $maxProd = $stock + $qte; 
+    
+    $option = "";
+    for ($i = 1; $i <= $maxProd; $i++) // boucle pour changer la quantité des prods depuis le panier
+    {
+        $selected = ($qte == $i) ? "selected" : "";
+        $option .= "<option value ='$i' $selected>$i</option>";
+    }
+    
     $body .= <<<hola
     <div class="grille">
         <div class="produit">
@@ -87,21 +108,14 @@ foreach ($_SESSION['panier'] as $index => $item)
                 Prix: {$item['prix']} €<br><br>
                     Quantité actuelle: {$item['quantite']}<br>
                     <select name="quantite[$index]">
-                        <option value="1" $sel1>1</option>
-                        <option value="2" $sel2>2</option>
-                        <option value="3" $sel3>3</option>
-                        <option value="4" $sel4>4</option>
-                        <option value="5" $sel5>5</option>
+                        {$option}
                     </select>
+
                     <button type="submit" name="update">Mettre a jour</button>
-                
                     <div class="supprimer-ligne">
                         <input type="checkbox" name="supprimer[]" value="$index" id="sup$index">
                         <label for="sup$index">Supprimer</label>
                     </div>
-
-                
-                
             </div>
         </div>
     </div>
@@ -113,9 +127,10 @@ $body .= <<<hola
                 <h3>Total: {$total}€</h3>
             </div>
             <div class="payer">
-                <button type="submit" name="payer">Payer</button>
+                    <button type="submit" name="payer">Payer</button>
             </div>
         </form>
 hola;
 
-creation_page("Panier", $body,'<link rel="stylesheet" href="css/panier.css">');
+creation_page("Panier", $body,'<link rel="stylesheet" href="../css/panier.css">');
+?>
