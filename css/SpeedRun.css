@@ -14,8 +14,8 @@ body {
 
 /* TITRES */
 h1 {
+    margin-top: 80px;
     text-align: center;
-    margin: 20px 0;
     text-shadow: 0 0 15px rgba(255, 122, 198, 0.8);
     /* Si le H1 est dans la nav, ça le forcera à prendre toute la largeur sans écraser les boutons */
     width: 100%; 

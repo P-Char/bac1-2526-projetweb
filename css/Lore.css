@@ -1,0 +1,99 @@
+/* ---------- Reset léger ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #f9859e 0, #a4468e 45%, #1b1024 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding-bottom: 4rem;
+}
+
+/* ---------- Titre principal ---------- */
+h1 {
+    text-align: center;
+    margin-top: 80px;
+    font-size: 2.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fef3f6;
+    text-shadow: 0 0 12px rgba(249, 133, 158, 0.9);
+}
+
+/* ---------- Conteneur du lore ---------- */
+.lore-container {
+    width: 70%;
+    margin: 40px auto;
+    padding: 2rem 2.4rem;
+
+    /* Fond légèrement éclairci, mais toujours sombre */
+    background: rgba(60, 30, 70, 0.55);
+
+    border-radius: 18px;
+
+    /* Bordure rosée comme la boutique */
+    border: 1px solid rgba(249, 133, 158, 0.35);
+
+    /* Ombre plus douce */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(10px);
+
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+
+
+/* ---------- Paragraphes ---------- */
+.lore-container p {
+    margin-bottom: 1.2rem;
+    color: #fef3f6;
+}
+
+/* ---------- Listes stylisées ---------- */
+.lore-container ul {
+    list-style: none;
+    margin: 1rem 0 1.5rem;
+    padding-left: 0;
+}
+
+.lore-container ul li {
+    margin: 0.5rem 0;
+    padding-left: 28px;
+    position: relative;
+    color: #f7dbe4;
+}
+
+.lore-container ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #f9859e;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+/* ---------- Mise en valeur ---------- */
+.lore-highlight {
+    color: #f9859e;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(249, 133, 158, 0.8);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .lore-container {
+        width: 90%;
+        padding: 1.6rem;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+}
