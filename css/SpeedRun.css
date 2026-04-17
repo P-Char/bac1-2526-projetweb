@@ -77,6 +77,10 @@ nav a:not(:first-child):hover {
 }
 
 /* FORMULAIRE */
+.form-container h3 {
+    text-align: center;
+}
+
 form {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);

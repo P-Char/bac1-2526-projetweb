@@ -76,14 +76,16 @@ if ($estConnecte) {
 // LISTES DES VIDEOS
 // =========================
 
-// Toutes les vidéos
-$body .= genererListeVideos(
-    'liste_videos.txt',
-    "Derniers speedruns",
-    $estAdmin
-);
+// Toutes les vidéos (VISIBLE UNIQUEMENT PAR LES ADMINS)
+if ($estAdmin) {
+    $body .= genererListeVideos(
+        'liste_videos.txt',
+        "Derniers speedruns",
+        $estAdmin
+    );
+}
 
-// Meilleurs temps
+// Meilleurs temps (VISIBLE PAR TOUT LE MONDE)
 $body .= genererListeVideos(
     'meilleurs_temps.txt',
     "Meilleurs Temps",
