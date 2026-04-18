@@ -13,6 +13,7 @@ if($id !== null)
     $produit = prod_by_ID($dbh, $id);
 
     $trouve = false;
+    
     // si l'article se trouve deja dans le panier on va faire +1
     foreach ($_SESSION['panier'] as $index => $item)
     {
