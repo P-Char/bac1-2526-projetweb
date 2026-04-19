@@ -52,8 +52,7 @@ if (!isset($_SESSION['username'])){
                     $aDate = getdate();
 
                     $log = "{$aDate['mday']}/{$aDate['mon']}/{$aDate['year']} {$aDate['hours']}:{$aDate['minutes']}:{$aDate['seconds']} => ";
-                    $count = fwrite($fichier,$log.$_GET['login']."=> {$sAuthStatus}\n");
-                    var_dump($count);
+                    $count = fwrite($fichier,$log.$_POST['login']."=> {$sAuthStatus}\n");
                     fclose($fichier);
                 }
                 else
