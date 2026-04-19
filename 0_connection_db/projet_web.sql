@@ -121,7 +121,7 @@ INSERT INTO `user` (`ID`, `Login`, `Password`, `Role`) VALUES
 (1, 'Admin', 'admin1234', '2'),
 (2, 'Dev', 'Dev1234', '2'),
 (3, 'Guest', 'guest1234', '0'),
-(6, 'Adel', 'adel1234', '1')
+(6, 'Adel', 'adel1234', '1'),
 (7, 'Charles', 'hola', '2');
 
 --
