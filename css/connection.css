@@ -57,6 +57,18 @@ body {
     font-size: 14px;
 }
 
+/* --- Message d'erreur --- */
+.error-box {
+    background: #ffe5e5;
+    color: #d60000;
+    border: 1px solid #ffb3b3;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0 15px 0;
+    font-size: 14px;
+    text-align: left;
+}
+
 /* --- Boutons --- */
 .form-container input[type="submit"],
 .form-container button {

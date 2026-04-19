@@ -69,6 +69,8 @@ if (!isset($_SESSION['username'])){
                 <input type="text" name="login" placeholder="Votre login"/>
 
                 <input type="password" name="Password" placeholder="Votre mot de passe"/>
+
+                <div class="error-box">$sError</div>
                 
                 <div class="checkbox-line">
                     <input type="checkbox" name="remember">
@@ -97,7 +99,7 @@ else // Si la session existe, on est donc authentifié
     $dbh = NULL;
 }
 
-$body.= $formulaire.$sError;
+$body.= $formulaire;
 
 creation_page("Connection", $body, '<link rel="stylesheet" href="../css/connection.css">');
 ?>
