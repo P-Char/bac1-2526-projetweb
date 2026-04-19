@@ -48,6 +48,17 @@ function perd_stock($dbh,$id)
     return $stmt->rowCount();
 }
 
+// renvoie l'article dans la DB stock
+function rajouter_stock($dbh,$id)
+{
+    $sQuery = "UPDATE produits SET quantite = quantite + 1 WHERE id = :id AND quantite >= 0";
+    $stmt = $dbh->prepare($sQuery);
+    $stmt->bindParam(':id',$id);
+    $stmt->execute();
+
+    return $stmt->rowCount();
+}
+
 // demande la quantite d'un article selon son id
 function stock_prod($dbh, $id)
 {
@@ -58,17 +69,6 @@ function stock_prod($dbh, $id)
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
      
     return $row['quantite'];
-}
-
-// renvoie l'article dans la DB
-function rajouter_stock($dbh,$id)
-{
-    $sQuery = "UPDATE produits SET quantite = quantite + 1 WHERE id = :id AND quantite >= 0";
-    $stmt = $dbh->prepare($sQuery);
-    $stmt->bindParam(':id',$id);
-    $stmt->execute();
-
-    return $stmt->rowCount();
 }
 
 // ajoute les infos de l'acheteur dans une table
