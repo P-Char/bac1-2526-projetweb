@@ -61,6 +61,13 @@ if (!isset($_SESSION['username'])){
                 }
             }
         }
+
+        // Génère le bloc d'erreur seulement si nécessaire
+        $sErrorLogin = "";
+        if(!empty($sError)){
+            $sErrorLogin = "<div class='error-box'>$sError</div>";
+        }
+
         $formulaire = <<<EOT
         <div class="form-container">
             <h1>Connexion</h1>
@@ -70,7 +77,7 @@ if (!isset($_SESSION['username'])){
 
                 <input type="password" name="Password" placeholder="Votre mot de passe"/>
 
-                <div class="error-box">$sError</div>
+                $sErrorLogin;
                 
                 <div class="checkbox-line">
                     <input type="checkbox" name="remember">
