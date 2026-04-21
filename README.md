@@ -100,16 +100,21 @@ Projet réalisé par l'équipe 9 composée de:
   - DevBlog
   - Speedrun
 ### Adel
-Responsable Partie CRUD:
-creation DB
-creation de 3 comptes:
-  -Compte Admin
-  -compte dev
-  -compte guest qui sera le default account type au moment de l'inscription
-ajoute du code d'insertion dans la page d'inscription avec protection contre injection SQL
-double authentification + check des doublons
-ajout CSS de la page d'inscription
+- Responsable Partie CRUD:
+- creation DB
+- creation de 3 comptes:
+  - Compte Admin
+  - compte dev
+  - compte guest qui sera le default account type au moment de l'inscription
+- ajoute du code d'insertion dans la page d'inscription avec protection contre injection SQL
+- double authentification + check des doublons
+- ajout CSS de la page d'inscription
 
 ### Victor
-
-Projet académique - non destiné à un usage commercial.
+- dévellopement de la page Lore:
+  - ajout de photo avec un style dégradé pour chaque tribu
+  - un bouton "en savoir plus" pour chaque tribu
+  - un bouton acceuil en fin de page 
+- Utilisation de javascript pour les toggle "en savoir plus"
+- rédaction du Lore sur la page web
+- Design Css de la page Lore
