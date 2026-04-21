@@ -101,6 +101,35 @@ html, body {
   pointer-events: none;
 }
 
+/***************/
+/* SECTION PEGI*/
+/***************/
+
+.pegi-badge {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+
+  width: 80px;
+  height: auto;
+  opacity: 0.6;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0,0,0,0.25);
+  padding: 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 12px rgba(255,255,255,0.25);
+}
+
+.pegi-badge img {
+  width: 100%;
+  height: auto;
+}
 
 /************************/
 /* SECTIONS INSCRIPTION */

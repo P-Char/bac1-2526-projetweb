@@ -29,6 +29,12 @@ $sTitre = <<<EOT
 </div>
 EOT;
 
+$iPegi = <<<EOT
+<div class="pegi-badge">
+    <img src="image_accueil/PEGI3.png" alt="PEGI 3">
+</div>
+EOT;
+
 $sInscription_Titre = getContenuAccueil("inscription_titre", $dbh);
 $sInscription_SousTitre = getContenuAccueil("inscription_soustitre", $dbh);
 
@@ -80,7 +86,7 @@ $sContact = <<<EOT
 </div>
 EOT;
 
-$body.=$sTitre.$sInscription.$sTrailer.$sPlatforme.$sContact;
+$body.=$sTitre.$iPegi.$sInscription.$sTrailer.$sPlatforme.$sContact;
 
 creation_page("Accueil", $body, '<link rel="stylesheet" href="../css/accueil.css">');
 ?>
