@@ -16,30 +16,30 @@ $body = <<<EOT
     
     <div class="team-card">
         <img src="images_devblog/Matthias.png" alt="Matthias">
-        <p>C'est bibi</p>
+        <p>CEO & Creative Director</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images_devblog/Sexy_Charles.JPG" alt="Sexy_Charles">
-        <p>Wow</p>
+        <img src="images_devblog/BGCharles.jpg" alt="BGCharles">
+        <p>Lead Character Artist</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images_devblog/Jason.jpeg" alt="Jason">
-        <p>Mashallah</p>
+        <img src="images_devblog/BGJason.JPG" alt="BGJason">
+        <p>Lead Writer</p>
     </div>
 
     
     <div class="team-card">
-        <img src="images_devblog/Arabe.JPG" alt="Arabe">
-        <p>Arabe</p>
+        <img src="images_devblog/BGAdel.jpg" alt="BGAdel">
+        <p>Senior Gameplay Programmer</p>
     </div>
 
     <div class="team-card">
-        <img src="images_devblog/Victor.jpg" alt="Victor">
-        <p>Mr TD</p>
+        <img src="images_devblog/BGVictor.jpg" alt="BGVictor">
+        <p>Music Composer</p>
     </div>
 
 </div>
