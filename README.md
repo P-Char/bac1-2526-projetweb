@@ -111,5 +111,10 @@ double authentification + check des doublons
 ajout CSS de la page d'inscription
 
 ### Victor
-
-Projet académique - non destiné à un usage commercial.
+-Dévellopement de la page Lore:
+	-ajout de photo avec un effet dégradé pour chaque tribu
+	-toggle disponible pour chaque parti
+	-bouton acceuil à la fin de la page
+-utilisation de javascript pour les toggle
+-rédaction du lore sur la page
+-design CSS de la page Lore
