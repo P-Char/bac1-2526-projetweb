@@ -88,7 +88,17 @@ Projet réalisé par l'équipe 9 composée de:
 - Utilisation et intégration des fonctions de fonction_boutique
 
 ### Jason
-
+- Développement de la page speedrun dynamique (contenue admin)
+- Intégration de la partie récupération de vidéos 
+- Accès admin :
+  - ajout de vidéos pouvant être visible a tous
+  - visonnage des vidéos ajoutés par les utilisateurs connectés
+  - suppression de vidéos 
+- Utilisation et intégration des fonctions de fonction_SpeedRun
+- Développement de la page DevBlog
+- Design Css pages: 
+  - DevBlog
+  - Speedrun
 ### Adel
 Responsable Partie CRUD:
 creation DB
