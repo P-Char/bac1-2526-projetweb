@@ -111,10 +111,10 @@ double authentification + check des doublons
 ajout CSS de la page d'inscription
 
 ### Victor
--Dévellopement de la page Lore:
-	-ajout de photo avec un effet dégradé pour chaque tribu
-	-toggle disponible pour chaque parti
-	-bouton acceuil à la fin de la page
--utilisation de javascript pour les toggle
--rédaction du lore sur la page
--design CSS de la page Lore
+- dévellopement de la page Lore:
+  - ajout de photo avec un style dégradé pour chaque tribu
+  - un bouton "en savoir plus pour chaque tribu
+  - un bouton acceuil en fin de page 
+- Utilisation de javascript pour les toggle "en savoir plus"
+- rédaction du Lore sur la page web
+- Design Css de la page Lore
