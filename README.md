@@ -100,15 +100,15 @@ Projet réalisé par l'équipe 9 composée de:
   - DevBlog
   - Speedrun
 ### Adel
-Responsable Partie CRUD:
-creation DB
-creation de 3 comptes:
-  -Compte Admin
-  -compte dev
-  -compte guest qui sera le default account type au moment de l'inscription
-ajoute du code d'insertion dans la page d'inscription avec protection contre injection SQL
-double authentification + check des doublons
-ajout CSS de la page d'inscription
+- Responsable Partie CRUD:
+- creation DB
+- creation de 3 comptes:
+  - Compte Admin
+  - compte dev
+  - compte guest qui sera le default account type au moment de l'inscription
+- ajoute du code d'insertion dans la page d'inscription avec protection contre injection SQL
+- double authentification + check des doublons
+- ajout CSS de la page d'inscription
 
 ### Victor
 - dévellopement de la page Lore:
