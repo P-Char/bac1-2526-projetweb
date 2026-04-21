@@ -113,7 +113,7 @@ ajout CSS de la page d'inscription
 ### Victor
 - dévellopement de la page Lore:
   - ajout de photo avec un style dégradé pour chaque tribu
-  - un bouton "en savoir plus pour chaque tribu
+  - un bouton "en savoir plus" pour chaque tribu
   - un bouton acceuil en fin de page 
 - Utilisation de javascript pour les toggle "en savoir plus"
 - rédaction du Lore sur la page web
