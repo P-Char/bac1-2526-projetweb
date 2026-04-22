@@ -23,7 +23,7 @@ $sTitre = <<<EOT
     <h2>$sHeroSousTitre</h2>
 
     <div class="hero-buttons">
-        <a href="#" class="btn-primary" onclick="return false;">Commencer à jouer</a>
+        <a href="MaskedWeb/index.html" class="btn-primary">Commencer à jouer</a>
         <a href="../4_page_lore/Lore.php" class="btn-secondary">Découvrir l'histoire</a>
     </div>
 </div>
