@@ -21,7 +21,7 @@ $body = <<<EOT
 
     
     <div class="team-card">
-        <img src="images_devblog/BGChar2.png" alt="BGCharles">
+        <img src="images_devblog/BGCharles.png" alt="BGCharles">
         <p>Lead Character Artist</p>
     </div>
 
